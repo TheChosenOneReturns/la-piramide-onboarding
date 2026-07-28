@@ -1,0 +1,6 @@
+.env
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.notion-import-state.json

@@ -1,0 +1,826 @@
+"""Cliente REST e importador idempotente para Notion."""
+
+from __future__ import annotations
+
+import json
+import time
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Any, ClassVar, TypeVar
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from .models import Dataset, Module, Project, Task, Week
+
+API_BASE_URL = "https://api.notion.com/v1"
+API_VERSION = "2026-03-11"
+MAX_RICH_TEXT_LENGTH = 2_000
+T = TypeVar("T")
+
+
+class NotionAPIError(RuntimeError):
+    """Error contextualizado devuelto por la API de Notion."""
+
+    def __init__(self, status: int, message: str, code: str = "") -> None:
+        self.status = status
+        self.code = code
+        super().__init__(f"Notion API {status} {code}: {message}".strip())
+
+
+class NotionClient:
+    """Cliente mínimo con reintentos, rate limiting y API version fijada."""
+
+    def __init__(
+        self,
+        token: str,
+        *,
+        api_version: str = API_VERSION,
+        min_interval: float = 0.34,
+        max_retries: int = 5,
+    ) -> None:
+        if not token.strip():
+            raise ValueError("NOTION_TOKEN está vacío")
+        self._token = token.strip()
+        self.api_version = api_version
+        self.min_interval = min_interval
+        self.max_retries = max_retries
+        self._last_request = 0.0
+
+    def _throttle(self) -> None:
+        elapsed = time.monotonic() - self._last_request
+        if elapsed < self.min_interval:
+            time.sleep(self.min_interval - elapsed)
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        payload: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        body = json.dumps(payload).encode("utf-8") if payload is not None else None
+        request = Request(
+            f"{API_BASE_URL}{path}",
+            data=body,
+            method=method,
+            headers={
+                "Authorization": f"Bearer {self._token}",
+                "Notion-Version": self.api_version,
+                "Content-Type": "application/json",
+                "User-Agent": "la-piramide-notion-importer/0.1.0",
+            },
+        )
+
+        for attempt in range(self.max_retries + 1):
+            self._throttle()
+            try:
+                with urlopen(request, timeout=60) as response:
+                    self._last_request = time.monotonic()
+                    raw = response.read()
+                    return json.loads(raw) if raw else {}
+            except HTTPError as error:
+                self._last_request = time.monotonic()
+                raw = error.read().decode("utf-8", errors="replace")
+                try:
+                    details = json.loads(raw)
+                except json.JSONDecodeError:
+                    details = {"message": raw or error.reason}
+                safe_to_retry = method in {"GET", "PATCH"} or path.endswith("/query")
+                retryable = error.code == 429 or (
+                    safe_to_retry and 500 <= error.code < 600
+                )
+                if retryable and attempt < self.max_retries:
+                    retry_after = error.headers.get("Retry-After")
+                    delay = float(retry_after) if retry_after else min(2**attempt, 10)
+                    time.sleep(max(delay, self.min_interval))
+                    continue
+                raise NotionAPIError(
+                    error.code,
+                    str(details.get("message", error.reason)),
+                    str(details.get("code", "")),
+                ) from error
+            except URLError as error:
+                safe_to_retry = method in {"GET", "PATCH"} or path.endswith("/query")
+                if safe_to_retry and attempt < self.max_retries:
+                    time.sleep(min(2**attempt, 10))
+                    continue
+                if not safe_to_retry:
+                    raise RuntimeError(
+                        "La conexión falló durante una creación y su resultado es "
+                        "ambiguo. No se reintentó para evitar duplicados; revisa "
+                        "Notion antes de continuar."
+                    ) from error
+                raise RuntimeError(
+                    f"No se pudo conectar con Notion: {error.reason}"
+                ) from error
+        raise RuntimeError("Se agotaron los reintentos contra Notion")
+
+    def query_all(self, data_source_id: str) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
+        cursor: str | None = None
+        while True:
+            payload: dict[str, Any] = {"page_size": 100}
+            if cursor:
+                payload["start_cursor"] = cursor
+            response = self.request(
+                "POST", f"/data_sources/{data_source_id}/query", payload
+            )
+            results.extend(response.get("results", []))
+            if not response.get("has_more"):
+                return results
+            cursor = response.get("next_cursor")
+
+
+@dataclass(slots=True)
+class ImportStats:
+    created: dict[str, int] = field(default_factory=dict)
+    updated: dict[str, int] = field(default_factory=dict)
+    dashboard_page_id: str = ""
+    database_ids: dict[str, str] = field(default_factory=dict)
+
+
+class StateStore:
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+        self.data: dict[str, Any] = {}
+        if self.path.exists():
+            loaded = json.loads(self.path.read_text(encoding="utf-8"))
+            if not isinstance(loaded, dict):
+                raise ValueError("El state-file debe contener un objeto JSON.")
+            self.data = loaded
+
+    def save(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.path.with_suffix(f"{self.path.suffix}.tmp")
+        temporary.write_text(
+            json.dumps(self.data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(self.path)
+
+
+def _rich_text(value: str) -> list[dict[str, Any]]:
+    if not value:
+        return []
+    return [
+        {
+            "type": "text",
+            "text": {"content": value[index : index + MAX_RICH_TEXT_LENGTH]},
+        }
+        for index in range(
+            0, min(len(value), MAX_RICH_TEXT_LENGTH * 100), MAX_RICH_TEXT_LENGTH
+        )
+    ]
+
+
+def _title(value: str) -> dict[str, Any]:
+    return {"title": _rich_text(value[:MAX_RICH_TEXT_LENGTH])}
+
+
+def _text_property(value: str) -> dict[str, Any]:
+    return {"rich_text": _rich_text(value)}
+
+
+def _date_property(start: date | None, end: date | None = None) -> dict[str, Any]:
+    if not start:
+        return {"date": None}
+    value: dict[str, str] = {"start": start.isoformat()}
+    if end:
+        value["end"] = end.isoformat()
+    return {"date": value}
+
+
+def _url_property(value: str) -> dict[str, Any]:
+    return {"url": value if value.startswith(("https://", "http://")) else None}
+
+
+def _select_property(value: str) -> dict[str, Any]:
+    return {"select": {"name": value} if value else None}
+
+
+def _relation_property(page_id: str | None) -> dict[str, Any]:
+    return {"relation": [{"id": page_id}]} if page_id else {"relation": []}
+
+
+def _plain_property(page: dict[str, Any], name: str) -> str:
+    value = page.get("properties", {}).get(name, {})
+    items = value.get("rich_text", []) or value.get("title", [])
+    return "".join(item.get("plain_text", "") for item in items)
+
+
+def _options(values: Iterable[str]) -> list[dict[str, str]]:
+    colors = ["blue", "green", "orange", "purple", "pink", "yellow", "red", "gray"]
+    unique = sorted({value for value in values if value})
+    return [
+        {"name": value[:100], "color": colors[index % len(colors)]}
+        for index, value in enumerate(unique)
+    ]
+
+
+def _database_schema(title_name: str, properties: dict[str, Any]) -> dict[str, Any]:
+    return {title_name: {"title": {}}, **properties}
+
+
+class NotionImporter:
+    """Crea el dashboard y hace upsert por la propiedad estable ``Clave``."""
+
+    DATABASE_TITLES: ClassVar[dict[str, tuple[str, str]]] = {
+        "projects": ("Proyectos", "🏢"),
+        "weeks": ("Semanas e hitos", "🗓️"),
+        "modules": ("Módulos", "🧩"),
+        "tasks": ("Tareas", "✅"),
+    }
+
+    def __init__(
+        self,
+        client: NotionClient,
+        parent_page_id: str,
+        state_path: str | Path,
+        *,
+        overwrite_content: bool = False,
+        sync_source_status: bool = False,
+        progress: Callable[[str], None] | None = None,
+    ) -> None:
+        self.client = client
+        self.parent_page_id = parent_page_id
+        self.state = StateStore(state_path)
+        self.overwrite_content = overwrite_content
+        self.sync_source_status = sync_source_status
+        self.progress = progress or (lambda _message: None)
+
+    def run(self, dataset: Dataset) -> ImportStats:
+        self.progress("Preparando dashboard y esquema...")
+        dashboard_id = self._ensure_dashboard(dataset)
+        databases = self._ensure_databases(dashboard_id, dataset)
+        self._ensure_relations_and_rollups(databases)
+
+        stats = ImportStats(
+            dashboard_page_id=dashboard_id,
+            database_ids={
+                name: value["database_id"] for name, value in databases.items()
+            },
+        )
+
+        self.progress("Importando proyecto (1 registro)...")
+        project_pages = self._upsert(
+            "projects",
+            databases["projects"]["data_source_id"],
+            [dataset.project],
+            lambda item: item.key,
+            self._project_properties,
+            self._project_markdown,
+            stats,
+        )
+        project_id = project_pages[dataset.project.key]
+
+        self.progress(f"Importando semanas ({len(dataset.weeks)} registros)...")
+        week_pages = self._upsert(
+            "weeks",
+            databases["weeks"]["data_source_id"],
+            dataset.weeks,
+            lambda item: item.key,
+            lambda item: self._week_properties(item, project_id),
+            self._week_markdown,
+            stats,
+        )
+        self.progress(f"Importando módulos ({len(dataset.modules)} registros)...")
+        module_pages = self._upsert(
+            "modules",
+            databases["modules"]["data_source_id"],
+            dataset.modules,
+            lambda item: item.key,
+            lambda item: self._module_properties(
+                item, project_id, week_pages.get(item.week_key or "")
+            ),
+            self._module_markdown,
+            stats,
+        )
+        self.progress(f"Importando tareas ({len(dataset.tasks)} registros)...")
+        self._upsert(
+            "tasks",
+            databases["tasks"]["data_source_id"],
+            dataset.tasks,
+            lambda item: item.key,
+            lambda item: self._task_properties(
+                item,
+                project_id,
+                week_pages.get(item.week_key or ""),
+                module_pages.get(item.module_key or ""),
+            ),
+            self._task_markdown,
+            stats,
+            preserve_on_update=(
+                {"Completada"} if not self.sync_source_status else set()
+            ),
+        )
+        return stats
+
+    def _ensure_dashboard(self, dataset: Dataset) -> str:
+        page_id = str(self.state.data.get("dashboard_page_id", ""))
+        state_parent = str(self.state.data.get("parent_page_id", ""))
+        state_project = str(self.state.data.get("project_key", ""))
+        state_api_version = str(self.state.data.get("api_version", ""))
+        if page_id:
+            required = {
+                "api_version",
+                "project_key",
+                "parent_page_id",
+                "dashboard_page_id",
+                "databases",
+            }
+            missing = sorted(required - self.state.data.keys())
+            if missing:
+                raise ValueError(
+                    "El state-file está incompleto y no es seguro reutilizarlo; "
+                    f"faltan: {', '.join(missing)}."
+                )
+            if state_parent != self.parent_page_id:
+                raise ValueError(
+                    "El state-file pertenece a otra página padre de Notion; "
+                    "usa un archivo de estado distinto."
+                )
+            if state_project != dataset.project.key:
+                raise ValueError(
+                    "El state-file pertenece a otro proyecto; usa un archivo de "
+                    "estado distinto."
+                )
+            if state_api_version != self.client.api_version:
+                raise ValueError(
+                    "El state-file usa otra versión de la API de Notion; revisa "
+                    "la migración antes de continuar."
+                )
+            return page_id
+        title = f"Implementación — {dataset.project.name}"
+        response = self.client.request(
+            "POST",
+            "/pages",
+            {
+                "parent": {"type": "page_id", "page_id": self.parent_page_id},
+                "properties": {"title": _rich_text(title)},
+                "icon": {"type": "emoji", "emoji": "🚀"},
+                "markdown": self._dashboard_markdown(dataset),
+            },
+        )
+        page_id = response["id"]
+        self.state.data.update(
+            {
+                "api_version": self.client.api_version,
+                "project_key": dataset.project.key,
+                "parent_page_id": self.parent_page_id,
+                "dashboard_page_id": page_id,
+                "databases": {},
+            }
+        )
+        self.state.save()
+        return page_id
+
+    def _ensure_databases(
+        self, dashboard_id: str, dataset: Dataset
+    ) -> dict[str, dict[str, str]]:
+        schemas = self._schemas(dataset)
+        databases = self.state.data.setdefault("databases", {})
+        if not isinstance(databases, dict):
+            raise TypeError("La sección databases del state-file debe ser un objeto.")
+        for name in ("projects", "weeks", "modules", "tasks"):
+            if name in databases:
+                value = databases[name]
+                if not isinstance(value, dict) or not all(
+                    isinstance(value.get(field), str) and value[field]
+                    for field in ("database_id", "data_source_id")
+                ):
+                    raise ValueError(
+                        f"El state-file contiene una entrada inválida para {name}."
+                    )
+                continue
+            title, emoji = self.DATABASE_TITLES[name]
+            response = self.client.request(
+                "POST",
+                "/databases",
+                {
+                    "parent": {"type": "page_id", "page_id": dashboard_id},
+                    "title": _rich_text(title),
+                    "is_inline": True,
+                    "icon": {"type": "emoji", "emoji": emoji},
+                    "initial_data_source": {"properties": schemas[name]},
+                },
+            )
+            data_sources = response.get("data_sources", [])
+            if not data_sources:
+                response = self.client.request("GET", f"/databases/{response['id']}")
+                data_sources = response.get("data_sources", [])
+            if not data_sources:
+                raise RuntimeError(f"Notion no devolvió el data source de {title}")
+            databases[name] = {
+                "database_id": response["id"],
+                "data_source_id": data_sources[0]["id"],
+            }
+            self.state.save()
+        return databases
+
+    def _schemas(self, dataset: Dataset) -> dict[str, dict[str, Any]]:
+        return {
+            "projects": _database_schema(
+                "Proyecto",
+                {
+                    "Clave": {"rich_text": {}},
+                    "Cliente": {"rich_text": {}},
+                    "Fecha de inicio": {"date": {}},
+                    "Fecha de lanzamiento": {"date": {}},
+                    "Última actualización": {"date": {}},
+                    "Objetivo": {"rich_text": {}},
+                    "Criterio de éxito": {"rich_text": {}},
+                    "App": {"url": {}},
+                    "Web": {"url": {}},
+                    "Administrador": {"url": {}},
+                },
+            ),
+            "weeks": _database_schema(
+                "Semana",
+                {
+                    "Clave": {"rich_text": {}},
+                    "Fechas": {"date": {}},
+                    "Orden": {"number": {"format": "number"}},
+                },
+            ),
+            "modules": _database_schema(
+                "Módulo",
+                {
+                    "Clave": {"rich_text": {}},
+                    "Área": {
+                        "select": {"options": _options(m.area for m in dataset.modules)}
+                    },
+                    "Plan": {
+                        "select": {"options": _options(m.plan for m in dataset.modules)}
+                    },
+                    "Estado original": {
+                        "select": {
+                            "options": _options(
+                                m.original_status for m in dataset.modules
+                            )
+                        }
+                    },
+                    "Avance original": {"number": {"format": "percent"}},
+                    "Se implementará": {"checkbox": {}},
+                    "Visible en origen": {"checkbox": {}},
+                    "Tutorial original": {"rich_text": {}},
+                    "Tutorial URL original": {"url": {}},
+                    "Hoja origen": {"rich_text": {}},
+                    "Orden": {"number": {"format": "number"}},
+                },
+            ),
+            "tasks": _database_schema(
+                "Tarea",
+                {
+                    "Clave": {"rich_text": {}},
+                    "Resumen": {"rich_text": {}},
+                    "Tipo": {
+                        "select": {
+                            "options": _options(t.task_type for t in dataset.tasks)
+                        }
+                    },
+                    "Estado original": {
+                        "select": {
+                            "options": _options(
+                                t.original_status for t in dataset.tasks
+                            )
+                        }
+                    },
+                    "Completada": {"checkbox": {}},
+                    "Estado": {
+                        "formula": {
+                            "expression": 'if(prop("Completada"), "Hecho", "Pendiente")'
+                        }
+                    },
+                    "Sección": {"rich_text": {}},
+                    "Sección URL": {"url": {}},
+                    "Detalle URL": {"url": {}},
+                    "Tutorial": {"rich_text": {}},
+                    "Tutorial URL": {"url": {}},
+                    "Responsable": {"people": {}},
+                    "Vencimiento": {"date": {}},
+                    "Evidencia": {"files": {}},
+                    "Hoja origen": {"rich_text": {}},
+                    "Fila origen": {"number": {"format": "number"}},
+                    "Orden": {"number": {"format": "number"}},
+                },
+            ),
+        }
+
+    def _ensure_relations_and_rollups(
+        self, databases: dict[str, dict[str, str]]
+    ) -> None:
+        project = databases["projects"]["data_source_id"]
+        week = databases["weeks"]["data_source_id"]
+        module = databases["modules"]["data_source_id"]
+        task = databases["tasks"]["data_source_id"]
+
+        self._ensure_properties(
+            week,
+            {
+                "Proyecto": self._dual_relation(project, "Semanas"),
+            },
+        )
+        self._ensure_properties(
+            module,
+            {
+                "Proyecto": self._dual_relation(project, "Módulos"),
+                "Semana": self._dual_relation(week, "Módulos"),
+            },
+        )
+        self._ensure_properties(
+            task,
+            {
+                "Proyecto": self._dual_relation(project, "Tareas"),
+                "Semana": self._dual_relation(week, "Tareas"),
+                "Módulo": self._dual_relation(module, "Tareas"),
+                "Dependencias": self._dual_relation(task, "Bloquea a"),
+            },
+        )
+        self._ensure_properties(
+            project,
+            {
+                "Avance": self._rollup("Tareas", "Completada", "percent_checked"),
+            },
+        )
+        self._ensure_properties(
+            week,
+            {
+                "Avance": self._rollup("Tareas", "Completada", "percent_checked"),
+            },
+        )
+        self._ensure_properties(
+            module,
+            {
+                "Avance": self._rollup("Tareas", "Completada", "percent_checked"),
+                "Estado": {
+                    "formula": {
+                        "expression": (
+                            'if(not prop("Se implementará"), "No se implementará aún", '
+                            'if(prop("Avance") >= 1, "Hecho", '
+                            'if(prop("Avance") > 0, "En proceso", "Pendiente")))'
+                        )
+                    }
+                },
+            },
+        )
+
+    @staticmethod
+    def _dual_relation(data_source_id: str, reverse_name: str) -> dict[str, Any]:
+        return {
+            "relation": {
+                "data_source_id": data_source_id,
+                "dual_property": {"synced_property_name": reverse_name},
+            }
+        }
+
+    @staticmethod
+    def _rollup(relation: str, prop: str, function: str) -> dict[str, Any]:
+        return {
+            "rollup": {
+                "relation_property_name": relation,
+                "rollup_property_name": prop,
+                "function": function,
+            }
+        }
+
+    def _ensure_properties(
+        self, data_source_id: str, requested: dict[str, Any]
+    ) -> None:
+        current = self.client.request("GET", f"/data_sources/{data_source_id}")
+        existing = current.get("properties", {})
+        missing = {
+            name: value for name, value in requested.items() if name not in existing
+        }
+        if missing:
+            self.client.request(
+                "PATCH",
+                f"/data_sources/{data_source_id}",
+                {"properties": missing},
+            )
+
+    def _upsert(
+        self,
+        collection: str,
+        data_source_id: str,
+        records: Iterable[T],
+        key_getter: Callable[[T], str],
+        properties_getter: Callable[[T], dict[str, Any]],
+        markdown_getter: Callable[[T], str],
+        stats: ImportStats,
+        preserve_on_update: set[str] | None = None,
+    ) -> dict[str, str]:
+        preserve_on_update = preserve_on_update or set()
+        existing: dict[str, dict[str, Any]] = {}
+        for page in self.client.query_all(data_source_id):
+            key = _plain_property(page, "Clave")
+            if not key:
+                continue
+            if key in existing:
+                raise RuntimeError(
+                    f"La base {collection} contiene más de una página con Clave={key}. "
+                    "Resuelve el duplicado antes de continuar."
+                )
+            existing[key] = page
+        page_ids: dict[str, str] = {}
+        created = updated = 0
+        for record in records:
+            key = key_getter(record)
+            properties = properties_getter(record)
+            markdown = markdown_getter(record)
+            if key in existing:
+                page_id = existing[key]["id"]
+                update_properties = {
+                    name: value
+                    for name, value in properties.items()
+                    if name not in preserve_on_update
+                }
+                self.client.request(
+                    "PATCH",
+                    f"/pages/{page_id}",
+                    {"properties": update_properties},
+                )
+                if self.overwrite_content:
+                    self.client.request(
+                        "PATCH",
+                        f"/pages/{page_id}/markdown",
+                        {
+                            "type": "replace_content",
+                            "replace_content": {
+                                "new_str": markdown,
+                                "allow_deleting_content": False,
+                            },
+                        },
+                    )
+                updated += 1
+            else:
+                response = self.client.request(
+                    "POST",
+                    "/pages",
+                    {
+                        "parent": {
+                            "type": "data_source_id",
+                            "data_source_id": data_source_id,
+                        },
+                        "properties": properties,
+                        "markdown": markdown,
+                    },
+                )
+                page_id = response["id"]
+                created += 1
+            page_ids[key] = page_id
+        stats.created[collection] = created
+        stats.updated[collection] = updated
+        return page_ids
+
+    @staticmethod
+    def _project_properties(project: Project) -> dict[str, Any]:
+        return {
+            "Proyecto": _title(project.name),
+            "Clave": _text_property(project.key),
+            "Cliente": _text_property(project.client),
+            "Fecha de inicio": _date_property(project.start_date),
+            "Fecha de lanzamiento": _date_property(project.launch_date),
+            "Última actualización": _date_property(project.last_updated),
+            "Objetivo": _text_property(project.objective),
+            "Criterio de éxito": _text_property(project.success_criteria),
+            "App": _url_property(project.app_url),
+            "Web": _url_property(project.web_url),
+            "Administrador": _url_property(project.admin_url),
+        }
+
+    @staticmethod
+    def _week_properties(week: Week, project_id: str) -> dict[str, Any]:
+        return {
+            "Semana": _title(week.name),
+            "Clave": _text_property(week.key),
+            "Fechas": _date_property(week.start_date, week.end_date),
+            "Orden": {"number": week.order},
+            "Proyecto": _relation_property(project_id),
+        }
+
+    @staticmethod
+    def _module_properties(
+        module: Module, project_id: str, week_id: str | None
+    ) -> dict[str, Any]:
+        return {
+            "Módulo": _title(module.name),
+            "Clave": _text_property(module.key),
+            "Área": _select_property(module.area),
+            "Plan": _select_property(module.plan),
+            "Estado original": _select_property(module.original_status),
+            "Avance original": {"number": module.original_progress},
+            "Se implementará": {"checkbox": module.will_implement},
+            "Visible en origen": {"checkbox": module.visible},
+            "Tutorial original": _text_property(module.tutorial_label),
+            "Tutorial URL original": _url_property(module.tutorial_url),
+            "Hoja origen": _text_property(module.source_sheet),
+            "Orden": {"number": module.order},
+            "Proyecto": _relation_property(project_id),
+            "Semana": _relation_property(week_id),
+        }
+
+    @staticmethod
+    def _task_properties(
+        task: Task,
+        project_id: str,
+        week_id: str | None,
+        module_id: str | None,
+    ) -> dict[str, Any]:
+        return {
+            "Tarea": _title(task.title),
+            "Clave": _text_property(task.key),
+            "Resumen": _text_property(task.detail[:MAX_RICH_TEXT_LENGTH]),
+            "Tipo": _select_property(task.task_type),
+            "Estado original": _select_property(task.original_status),
+            "Completada": {"checkbox": task.completed},
+            "Sección": _text_property(task.section),
+            "Sección URL": _url_property(task.section_url),
+            "Detalle URL": _url_property(task.detail_url),
+            "Tutorial": _text_property(task.tutorial_label),
+            "Tutorial URL": _url_property(task.tutorial_url),
+            "Hoja origen": _text_property(task.source_sheet),
+            "Fila origen": {"number": task.source_row},
+            "Orden": {"number": task.order},
+            "Proyecto": _relation_property(project_id),
+            "Semana": _relation_property(week_id),
+            "Módulo": _relation_property(module_id),
+        }
+
+    @staticmethod
+    def _dashboard_markdown(dataset: Dataset) -> str:
+        issue_lines = "\n".join(f"- {issue}" for issue in dataset.issues)
+        return f"""# Implementación de Humand
+
+Migración normalizada de la plantilla de Google Sheets para **{dataset.project.name}**.
+
+## Resumen
+
+- Inicio: {dataset.project.start_date or "Sin definir"}
+- Lanzamiento: {dataset.project.launch_date or "Sin definir"}
+- Semanas: {len(dataset.weeks)}
+- Módulos: {len(dataset.modules)}
+- Tareas: {len(dataset.tasks)}
+
+## Vistas recomendadas
+
+En la base **Tareas**, crear un tablero agrupado por `Estado`, una vista filtrada por la semana actual y otra de pendientes. En **Módulos**, mostrar `Avance` y agrupar por `Área`. En **Semanas e hitos**, crear una vista Timeline usando `Fechas`.
+
+## Observaciones de migración
+
+{issue_lines}
+"""
+
+    @staticmethod
+    def _project_markdown(project: Project) -> str:
+        return f"""# Brief de implementación
+
+## Objetivo
+
+{project.objective or "Pendiente de definir."}
+
+## Criterio de éxito
+
+{project.success_criteria or "Pendiente de definir."}
+
+> Las credenciales no se migran ni se almacenan en esta plantilla.
+"""
+
+    @staticmethod
+    def _week_markdown(week: Week) -> str:
+        return f"Semana {week.order} del plan de implementación."
+
+    @staticmethod
+    def _module_markdown(module: Module) -> str:
+        source = module.source_sheet or "Sin checklist de origen"
+        return f"""# {module.name}
+
+- **Área:** {module.area}
+- **Plan:** {module.plan}
+- **Estado original:** {module.original_status}
+- **Hoja de origen:** {source}
+
+El avance y el estado se calculan automáticamente desde las tareas relacionadas.
+"""
+
+    @staticmethod
+    def _task_markdown(task: Task) -> str:
+        tutorial = task.tutorial_url or task.tutorial_label or "Sin tutorial"
+        section_access = task.section_url or "Sin enlace directo"
+        detail_access = task.detail_url or "Sin enlace adicional"
+        return f"""# {task.title}
+
+- **Tipo:** {task.task_type}
+- **Estado original:** {task.original_status}
+- **Sección:** {task.section or "Sin especificar"}
+- **Acceso a sección:** {section_access}
+- **Enlace en detalle:** {detail_access}
+- **Tutorial:** {tutorial}
+
+## Detalle
+
+{task.detail}
+
+---
+Origen: `{task.source_sheet}`, fila {task.source_row}.
+"""
