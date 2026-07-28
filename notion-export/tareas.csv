@@ -1,0 +1,701 @@
+﻿Clave,Tarea,Detalle,Detalle URL,Tipo,Estado original,Completada,Sección,Sección URL,Tutorial,Tutorial URL,Módulo clave,Semana clave,Proyecto clave,Hoja origen,Fila origen,Orden
+tarea:plan-implementacion:441d6ada7c73eea8,Elección de los módulos,Elección de los módulos,,Planificación,En proceso,No,,,,,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,21,1
+tarea:plan-implementacion:506eb55bebeda69a,Acceso a la comunidad,Acceso a la comunidad,,Planificación,En proceso,No,,,,,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,22,2
+tarea:plan-implementacion:59e5470eb457029d,Definición ingreso de usuarios,Definición ingreso de usuarios,,Planificación,Hecho,Sí,,,,,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,23,3
+tarea:plan-implementacion:72025e7a31206acc,Terminos y condiciones,Terminos y condiciones,,Configuración Comunidad,Hecho,Sí,,,Tutorial Terminos y Condiciones,https://help.humand.co/hc/es-419/articles/26531420367891--C%C3%B3mo-activo-los-t%C3%A9rminos-y-condiciones-en-el-primer-inicio-de-sesi%C3%B3n-o-un-mensaje-de-bienvenida,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,24,4
+tarea:plan-implementacion:505743a9c2c365a6,Logos y colores,Logos y colores,,Configuración Comunidad,Hecho,Sí,,,Tutorial Logo y Colores,https://help.humand.co/hc/es-419/articles/26530438234003--C%C3%B3mo-modifico-el-color-de-la-comunidad,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,25,5
+tarea:plan-implementacion:22dcd39d2fe1a207,Carga masiva usuarios,Carga masiva usuarios,,Configuración Comunidad,Hecho,Sí,,,Tutorial Carga Masiva Usuarios,https://help.humand.co/hc/es-419/articles/25891716710163--C%C3%B3mo-realizo-una-carga-masiva-de-usuarios,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,26,6
+tarea:plan-implementacion:cc1b2d27b5b4db3d,Carga masiva jefes,Carga masiva jefes,,Configuración Comunidad,Hecho,Sí,,,Tutorial Carga de Jefes,https://help.humand.co/hc/es-419/articles/26047102932883--C%C3%B3mo-asigno-masivamente-los-Jefes-Directos-de-los-usuarios,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,27,7
+tarea:plan-implementacion:450392bd7c3c743e,Carga masiva segmentaciones,Carga masiva segmentaciones,,Configuración Comunidad,Pendiente,No,,,Tutoriales Segmentación,https://help.humand.co/hc/es-419/sections/21664766938643-Segmentaciones,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,28,8
+tarea:plan-implementacion:e9e755aec5dd008c,Carga masiva campos de perfil,Carga masiva campos de perfil,,Configuración Comunidad,Hecho,Sí,,,Tutorial Campos Dinamicos,https://help.humand.co/hc/es-419/articles/26533347053587--C%C3%B3mo-realizo-una-carga-masiva-de-campos-de-perfil-personalizados,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,29,9
+tarea:plan-implementacion:1c8a0838c57a1b26,Carga de departamentos y puestos,Carga de departamentos y puestos,,Configuración Comunidad,Hecho,Sí,,,,,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,30,10
+tarea:plan-implementacion:81f043c71dde70c0,Permisos de usuarios,Permisos de usuarios,,Configuración Comunidad,Pendiente,No,,,Tutoriales Permisos,https://help.humand.co/hc/es-419/sections/28758900131603-Permisos,,semana:semana-1,proyecto:optica-la-piramide,Plan_Implementacion,31,11
+tarea:plan-implementacion:60a28d31cd4c504c,Presentación ADKAR,Presentación ADKAR,,Contenido Lanzamiento,Pendiente,No,,,,,,semana:semana-5,proyecto:optica-la-piramide,Plan_Implementacion,55,12
+tarea:plan-implementacion:d2aa23cd512eed4b,Campaña de intriga,Campaña de intriga,,Contenido Lanzamiento,Pendiente,No,,,,,,semana:semana-5,proyecto:optica-la-piramide,Plan_Implementacion,56,13
+tarea:plan-implementacion:5826c4497eba873f,Planificación Lanzamiento,Planificación Lanzamiento,,Contenido Lanzamiento,Pendiente,No,,,,,,semana:semana-5,proyecto:optica-la-piramide,Plan_Implementacion,57,14
+tarea:plan-implementacion:a806230fb7841110,Inicio de uso de Humand,Inicio de uso de Humand,,Lanzamiento,Pendiente,No,,,,,,semana:semana-5,proyecto:optica-la-piramide,Plan_Implementacion,58,15
+tarea:muro:c7460c078bfbbf0b,Prender app Muro,Prender app Muro,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender el muro,https://help.humand.co/hc/es-419/articles/26832400792851--C%C3%B3mo-activar-el-Muro-en-mi-comunidad,modulo:muro,semana:semana-2,proyecto:optica-la-piramide,Muro,9,16
+tarea:muro:43e8a6aeab3e5ed0,En la ruedita de configuraciones decidir si los posteos requeriran o no aprobación,En la ruedita de configuraciones decidir si los posteos requeriran o no aprobación,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:muro,semana:semana-2,proyecto:optica-la-piramide,Muro,10,17
+tarea:muro:c6ccebfb4f234a2c,Ver permisos generales:,"Ver permisos generales:
+-Crear posteos en el muro
+-Crear encuestas en el muro
+-Enviar posteos con notificación push
+-Comentar noticias y posteos en el muro
+-Reaccionar posteos y comentarios",,Checklist de módulo,Pendiente,No,Ajustes,https://admin.humand.co/settings/general,Permisos,https://help.humand.co/hc/es-419/articles/28758972095507-Permisos-App-permisos-para-Colaboradores,modulo:muro,semana:semana-2,proyecto:optica-la-piramide,Muro,11,18
+tarea:muro:046a5ab2fbf6a40f,Ver permisos usuarios,"Ver permisos usuarios
+-Segmentar y publicar posteos segmentados
+-Aprobar posteos del muro
+-Borrar posteos en el muro
+-Borrar comentarios de cualquiera en el muro",,Checklist de módulo,Pendiente,No,Usuarios,https://admin.humand.co/users,Permisos,https://help.humand.co/hc/es-419/articles/28759765998483--C%C3%B3mo-edito-los-permisos-de-un-usuario,modulo:muro,semana:semana-2,proyecto:optica-la-piramide,Muro,12,19
+tarea:noticias:b7814e7ef56b66ce,Encender la app de Noticias,Encender la app de Noticias,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,9,20
+tarea:noticias:cc48f04644602fc9,Eliminar noticias:,"Eliminar noticias:
+1. Ubicá la noticia que querés eliminar en la lista.
+2. Hacé clic en el ícono de los tres puntos (⋮) en la columna ""Acciones"" a la derecha de la noticia.
+3. Seleccioná la opción ""Eliminar"" en el menú desplegable.
+4. Confirmá la eliminación.",,Checklist de módulo,Pendiente,No,Noticias,https://admin.humand.co/news,Eliminar noticias,https://help.humand.co/hc/es-419/articles/26063993983635--C%C3%B3mo-elimino-una-Noticia,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,10,21
+tarea:noticias:158aa027a1edf906,Crear una noticia:,"Crear una noticia:
+> Las noticias se crean exclusivamente desde el panel de administrador.
+
+1. Accedé a la sección de Noticias
+
+2. Hacé clic en el botón ""Nueva noticia"" en la esquina superior derecha.
+
+3. Subí la foto de portada:
+a. Arrastrá una imagen o hacé clic en ""seleccioná desde tu PC"" para subir una imagen desde tu computadora.
+b. Se recomienda que la imagen tenga un tamaño de 1100x350 px.
+c. Es obligatorio subir una foto de portada para continuar.
+
+
+4. Completá el contenido de la noticia
+> Título: Escribí un título descriptivo.
+> Cuerpo de la noticia: Utilizá el editor de texto para agregar el contenido. Podés dar formato, insertar enlaces, imágenes, videos, archivos y más.
+> Hacé clic en ""Gestionar tópicos"" para etiquetar la noticia con categorías relevantes.
+> Si necesitás adjuntar documentos, hacé clic en ""Agregar adjuntos"" y subí los archivos necesarios.
+> Definí la audiencia: Podés elegir entre ""Todos los usuarios"" o ""Segmentar"" para definir quién podrá ver la noticia.
+> Configurá las notificaciones: Marcá las opciones de notificación para que los usuarios reciban un aviso por email y/o notificación push.
+> Programá la publicación (opcional): Si querés que la noticia se publique en una fecha y hora específicas, activá la opción de ""Programar publicación"" y seleccioná el momento deseado.
+> Hacé clic en ""Publicar"" para finalizar el proceso.
+> Si no querés publicarla, podés volver atrás con el botón ""Volver"".",,Checklist de módulo,Pendiente,No,Noticias,https://admin.humand.co/news/new,Crear noticias,https://help.humand.co/hc/es-419/articles/21725450120339--C%C3%B3mo-cargo-una-Noticia,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,11,22
+tarea:noticias:8be0525f6f390984,Cómo gestionar los tópicos al crear una noticia:,"Cómo gestionar los tópicos al crear una noticia:
+Los tópicos permiten categorizar las noticias dentro de la plataforma. Para gestionar los tópicos al momento de crear o editar una noticia, seguí estos pasos:
+
+Agregar un tópico existente:
+1. Hacé clic en el botón ""Gestionar tópicos"".
+2. Se abrirá una ventana con una lista de tópicos disponibles.
+3. Seleccioná uno o más tópicos marcando la casilla correspondiente.
+4. Hacé clic en ""Guardar"" para aplicar los cambios.
+
+Si el tópico que querés agregar no existe:
+1. En el cuadro de búsqueda, escribí el nombre del nuevo tópico.
+2. Si no hay resultados, aparecerá la opción ""Crear: [nombre del tópico]"".
+3. Hacé clic en ""Crear"" y luego en ""Guardar"" para confirmar la creación.
+⚠ Importante:
+Los tópicos no se pueden borrar desde el panel de administración. Si necesitás eliminar uno, debés solicitarlo al equipo de Humand por medio de un request.",,Checklist de módulo,Pendiente,No,Noticias,https://admin.humand.co/news/new,Gestionar tópicos,https://help.humand.co/hc/es-419/articles/21725450120339--C%C3%B3mo-cargo-una-Noticia,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,12,23
+tarea:noticias:b66602dd0ffec419,Cómo editar una noticia en el panel de administrador:,"Cómo editar una noticia en el panel de administrador:
+1. Acceder a la sección de Noticias
+En el listado de noticias, buscá la que querés editar.
+Si es necesario, utilizá la barra de búsqueda para encontrarla más rápido.
+2. Seleccionar la opción de edición: Hacé clic en el ícono de los tres puntos (⋮) en la columna ""Acciones"" de la noticia.
+En el menú desplegable, seleccioná ""Editar"".
+3. Modificar el contenido de la noticia
+4. Guardar los cambios",,Checklist de módulo,Pendiente,No,Noticias,https://admin.humand.co/news/new,Editar noticias,https://help.humand.co/hc/es-419/articles/26064022751379--C%C3%B3mo-edito-una-Noticia,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,13,24
+tarea:noticias:c63114e10fecccba,Cómo visualizar una noticia en la comunidad:,"Cómo visualizar una noticia en la comunidad:
+1. Ingresá a https://app.humand.co
+2. Ir a la sección de Noticias: En el menú lateral izquierdo, hacé clic en la opción ""Noticias"".
+3. Explorar las noticias disponibles: Se mostrará un listado con las noticias más recientes organizadas en tarjetas.
+Podés usar las pestañas para filtrar por tópico o utilizar el buscador si estás buscando una noticia específica.
+4. Seleccionar una noticia: Hacé clic sobre la tarjeta de la noticia que querés leer.
+5. Interactuar con la noticia: Podés reaccionar con un emoji, ver los comentarios o dejar un comentario si la opción está habilitada.",https://app.humand.co,Checklist de módulo,Pendiente,No,Visualizar Noticia,https://app.humand.co/feed,,,modulo:noticias,semana:semana-2,proyecto:optica-la-piramide,Noticias,14,25
+tarea:accesos-directos:2f521848ca6f7679,"Encender la app de ""Accesos Directos","Encender la app de ""Accesos Directos""",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,https://help.humand.co/hc/es-419/articles/25821484866067--C%C3%B3mo-creo-un-Acceso-R%C3%A1pido,modulo:accesos-directos,semana:semana-2,proyecto:optica-la-piramide,Accesos Directos,9,26
+tarea:accesos-directos:64674cc250434c16,"Ir a la sección ""Accesos Rápidos"" Hacer click en “+ Crear Acceso Rápido”.","Ir a la sección ""Accesos Rápidos"" Hacer click en “+ Crear Acceso Rápido”.",,Checklist de módulo,Pendiente,No,Admin - Accesos rápidos,https://admin.humand.co/widgets,Crear accesos rápidos,https://help.humand.co/hc/es-419/articles/25821484866067--C%C3%B3mo-creo-un-Acceso-R%C3%A1pido,modulo:accesos-directos,semana:semana-2,proyecto:optica-la-piramide,Accesos Directos,10,27
+tarea:accesos-directos:aeb656ea1e6a85a7,1. Elegir un ícono,"1. Elegir un ícono
+
+2. Elegir un título
+
+3. Configurar su enlace. Recordar siempre utilizar el https:// si se trata de una página web,  tel: si se trata de un teléfono para iniciar una llamada, o mailto para enviarle un mail a una casilla.
+
+4. Indicar audiencia (segmentación)",,Checklist de módulo,Pendiente,No,Admin - Accesos rápidos,https://admin.humand.co/widgets,Crear accesos rápidos,https://help.humand.co/hc/es-419/articles/25821484866067--C%C3%B3mo-creo-un-Acceso-R%C3%A1pido,modulo:accesos-directos,semana:semana-2,proyecto:optica-la-piramide,Accesos Directos,11,28
+tarea:librerias-de-conocimiento:e32af02e30b16403,Prender app Librerías de conocimiento en el administrador.,Prender app Librerías de conocimiento en el administrador.,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,,modulo:librerias-de-conocimiento,semana:semana-2,proyecto:optica-la-piramide,Librerias de conocimiento,9,29
+tarea:librerias-de-conocimiento:828d7c3c1a24bb23,Eliminar librerias que no quieras usar (aunque las podes desactivar si queres usarlas como referencia):,"Eliminar librerias que no quieras usar (aunque las podes desactivar si queres usarlas como referencia):
+1. Ubicá la libreria que querés eliminar, y entrá en el artículo.
+2. Hacé clic en el ícono de los tres puntos (⋮) al lado de ""Ver reporte"", arriba a la derecha.
+3. Seleccioná la opción ""Eliminar artículo"" en el menú desplegable. Para eliminar un articulo entero deberás eliminar los subarticulos primero.
+4. Confirmá la eliminación.",,Checklist de módulo,Pendiente,No,Librerias de conocimiento (admin),https://admin.humand.co/library,Desactivar librerias,https://help.humand.co/hc/es-419/articles/26499934678547--C%C3%B3mo-activo-o-desactivo-una-Librer%C3%ADa,modulo:librerias-de-conocimiento,semana:semana-2,proyecto:optica-la-piramide,Librerias de conocimiento,10,30
+tarea:librerias-de-conocimiento:00fa9bec02a20d28,"Crear una artículo (recordar que es muy útil para misión, visión, valores, beneficios, políticas, y cualquier información que quieran disponibilizar con el colaborador):","Crear una artículo (recordar que es muy útil para misión, visión, valores, beneficios, políticas, y cualquier información que quieran disponibilizar con el colaborador):
+
+1. Accedé a la sección de Librerías de conocimiento
+2. Hacé clic en el botón ""Crear Artículo"" en la parte inferior de la pantalla. Selecciona un icóno predeterminado o agregá uno personal. Podes elegir la audiencia y seleccionar segmentaciones. Colocá un título también.
+3. Accedé al artículo creado:
+a.  Desde los 3 puntitos (:) en la parte superior derecha, podrás activar el artículo, agregar una portada, duplicar el artículo, gestionar las notificaciones de ese artículo y eliminarlo.
+b. Se recomienda que la imagen tenga un tamaño de Ancho: 1100px. Alto: 300px
+c. Cuerpo del artículo: Utilizá el editor de texto para agregar el contenido. Podés dar formato, insertar enlaces, imágenes, videos, archivos y más.
+4. Se pueden subir documentos adjuntos también abajo del cuerpo del artículo.
+5. Dentro de cada artículo, usted podrá crear subartículos. Estos estarán contenidos dentro del artículo general y sólo se mostrarán una vez que ingresemos en el artículo correspondiente.
+6. No olvide de activar el artículo para dejarlo visible para toda la comunidad.
+7. Dentro de cada artículo, si existen subartículos, es necesario volver a segmentarlos. Recuerden que podrán hacerlo desde el botón ""Ajustes"" en la pantalla superior.
+8. Dentro de cada artículo, podrá observar estadísticas a través del botón ""Ver Reporte"" arriba a la derecha. Podrá ver un histórico de métricas y una tabla de interacciones en la comunidad según las segmentaciones.",,Checklist de módulo,Pendiente,No,Librerias de conocimiento (admin),https://admin.humand.co/library,Como crear una libreria                                                                                                                                                                                                                                                                                          Subarticulos                                                                                                                                                                                                                                       Segmentar Librerias                                                                                                                                                                                                                              Editar librerias                                                                                                                                                                                                                                       Activar y Desactivar                                                                                                                                                                                                                                                                     Métricas,https://help.humand.co/hc/es-419/articles/26495244326547--C%C3%B3mo-creo-una-librer%C3%ADa-de-conocimiento,modulo:librerias-de-conocimiento,semana:semana-2,proyecto:optica-la-piramide,Librerias de conocimiento,11,31
+tarea:grupos:5caa5c929015d589,"Encender la app de ""Grupos","Encender la app de ""Grupos""",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,https://help.humand.co/hc/es-419/articles/26930903857043--C%C3%B3mo-hago-visible-el-m%C3%B3dulo-de-Grupos-en-mi-comunidad,modulo:grupos,semana:semana-2,proyecto:optica-la-piramide,Grupos,9,32
+tarea:grupos:27c37b0a8afa6921,Definir si quiero qué usuarios quiero que tenga el permiso de  'Crear Grupos' y otorgarle a esos usuarios los permisos.,"Definir si quiero qué usuarios quiero que tenga el permiso de  'Crear Grupos' y otorgarle a esos usuarios los permisos.
+Importante: si quiero que todos los usuarios puedan crear grupos, encenderlo como un ajuste general desde Ajustes > Permisos. En ese caso, podrán crear grupos desde la APP y no desde el panel administrador",,Checklist de módulo,Pendiente,No,Ajustes,https://admin.humand.co/settings/general,"Para todos los usuarios: link
+
+Para usuarios individuales: link",https://help.humand.co/hc/es-419/articles/26531621464083--C%C3%B3mo-establezco-los-permisos-b%C3%A1sicos-que-pueden-tener-todos-los-usuarios,modulo:grupos,semana:semana-2,proyecto:optica-la-piramide,Grupos,10,33
+tarea:grupos:51e8119706a2d19a,Crear grupos:,"Crear grupos:
+1. Elegir nombre del grupo
+2.. Elegir ícono del grupo
+3. Elgir portada del grupo
+4. Agregar descripción (opcional)",,Checklist de módulo,Pendiente,No,,,Crear grupos,https://help.humand.co/hc/es-419/articles/26931237389203--C%C3%B3mo-creo-un-Grupo,modulo:grupos,semana:semana-2,proyecto:optica-la-piramide,Grupos,11,34
+tarea:grupos:a0488bc6b60121fa,Configuración:,"Configuración:
+
+1. Tipo de privacidad
+> Secreto (Ningún colaborador podrá ver que existe el grupo. Solamente podrá ser invitado por el administrador)
+> Abierto (Cualquier colaborador puede ver que existe el grupo y ver el contenido)
+> Privado (Cualquier colaborador puede ver que existe el grupo pero no puede ver el contenido. Solamente puede solicitar acceso y el adminstrador podrá aprobarlo)
+
+2. Elegir si todos van a poder publicar posteos
+3. Elegir si los posteos requieren o no aprobación previa
+ """"""Nota: Los administradores del grupo no necesitaran pasar por aprobación para que se publique su posteo.",,Checklist de módulo,Pendiente,No,,,Tipos de privacidad,https://help.humand.co/hc/es-419/articles/28701433894291--Cu%C3%A1les-son-las-tipos-de-privacidad-para-los-grupos-en-Humand,modulo:grupos,semana:semana-2,proyecto:optica-la-piramide,Grupos,12,35
+tarea:grupos:6bfd66704319a7c8,Gestionar miembros,"Gestionar miembros
+Configura los miembros que formarán parte del grupo, puedes seleccionar a todos los usuarios o usuarios en específico filtrando con las segmentaciones de tu comunidad o buscando a los colaboradores manualmente.",,Checklist de módulo,Pendiente,No,,,Gestionar miembros,https://help.humand.co/hc/es-419/articles/26931237389203--C%C3%B3mo-creo-un-Grupo,modulo:grupos,semana:semana-2,proyecto:optica-la-piramide,Grupos,13,36
+tarea:vacaciones:35181bf918df88a9,Encender la app de vacaciones y permisos,Encender la app de vacaciones y permisos,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,https://help.humand.co/hc/es-419/articles/22607261286035--C%C3%B3mo-hago-visible-el-m%C3%B3dulo-en-la-app-y-activo-las-notificaciones-de-mail,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,9,37
+tarea:vacaciones:5e2c762a8fe75830,Crear tipos de políticas,"Crear tipos de políticas
+
+Nombre: El nombre del tipo de política será el que vea reflejado el colaborador
+Icono
+Unidad",,Checklist de módulo,Pendiente,No,Vacaciones y permisos,https://admin.humand.co/vacations,Crear tipos de políticas,https://help.humand.co/hc/es-419/articles/22607334872979--Qu%C3%A9-son-y-c%C3%B3mo-creo-tipos-de-pol%C3%ADticas,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,10,38
+tarea:vacaciones:c23496c82974fe09,Configurar las políticas que regirán sobre los tipos de políticas que los colaboradores podrán solicitar,"Configurar las políticas que regirán sobre los tipos de políticas que los colaboradores podrán solicitar
+
+Clickear sobre ""Políticas"" > :“+ Nueva política”
+
+Detalles de la política:
+1. Tipo de política Mi nombre de usuario es hola@humand.co
+2. Nombre de la política: el colaborador no visualiza este nombre, sino el del tipo de la política Entonces, mi recibo de sueldo (archivo que va a subirse a Humand) tiene que titularse, por ejemplo, hola@humand.co_ReciboDeSueldo.pdf
+3. Descripción: para aclarar lo que necesiten
+
+Prestación::
+1. Derecho a prestación anual básica: la prestación es de una cantidad de fijas días por período (ejemplo, 14 días)
+2. Ilimitada: no está asociada a una cantidad de días fijos por período. Por ejemplo los días por enfermedad. r no visualiza este nombre, sino el del tipo de la política Entonces, mi recibo de sueldo (archivo que va a subirse a Humand) tiene que titularse, por ejemplo, hola@humand.co_ReciboDeSueldo.pdf
+
+Ciclo de acumulación: (Derecho a prestación anual básica)
+Frecuencia con la que se calcula y acumula el saldo del empleado
+Momento de acumulación: cuando aumentará el saldo del colaborador. (Derecho a prestación anual básica)
+1. Al inicio del ciclo: los días se otorgaran al comienzo de cada ciclo.
+2. Al final del ciclo: los días se otorgaran cuando haya cumplido el año de trabajo.
+
+Prorrateo:. (Derecho a prestación anual básica)
+1. Cómo se calcula?
+> Días calendario: se toman en cuenta todos los días, sin distinción de festivos o días de descanso
+> Solo días laborales: se descuentan festivos y días de descanso
+
+Límite de saldo: si el saldo puede trasladarse de un período a otro o si se pueden adelantar días de un período a otro.
+
+>Establecer límite del remanente: si se pueden trasladar, deberás poner la cantidad de días que se pueden transferir. Si no es posible, debe quedar en 0. Si queda apagado, se podrán transferir ilimitadamente los días de un ciclo a otro.
+>Expiración del remanente: en caso de encender el permiso, deberás establecer hasta cuando esos días pueden utilizarse.
+
+>Saldo máximo: Establece la cantidad máxima de días que se pueden solicitar en un ciclo.
+>Saldo mínimo: Cantidad que de días posibles de adelantar del ciclo siguiente. Si queremos que no se pueda, debes dejarlo en 0. Si deseas que pueda adelantar 5 días, debemos poner -5..
+
+Aumento de prestación:. (Derecho a prestación anual básica)
+>Puedes configurar el aumento de días disponibles en función de los años de servicio.
+
+Solicitar
+>Establecer un mínimo de días de anticipación: con cuántos días de anticipación deben solicitar el permiso
+>Permitir o no solicitudes retroactivas: si pueden o no crear solicitudes con fechas anteriores al día actual.
+> Permitir o no solicitudes de medío día
+> Establecer el periodo más corto que los empleados pueden solicitar: mínimo de días que pueden solicitar en una solicitud
+> Establecer el periodo más largo que los empleados pueden solicitar: máximo de días que pueden solicitar en una solicitud
+> Permitir o no que las nuevas contrataciones envíen solicitudes > en caso de no permitirlo, podrás indicar por cuántos días, semanas o meses tendrás bloqueadas las solicitudes.
+> Si el colaborador debe adjuntar un archivo a su solicitud.
+> Instrucciones para el adjunto
+
+Ajustes especiales
+>Permitir o no solicitudes en función del saldo de otra política: en caso de no permitirlo, los colaboradores deberean agotar el saldo en la política indicada, antes de poder realizar una solicitud sobre esta nueva.
+>Permitir superposición de solicitudes: Las personas podrán pedir solicitudes aunque las fechas se superpongan a otras ya existentes.",,Checklist de módulo,Pendiente,No,Vacaciones y permisos,https://admin.humand.co/vacations,Configurar políticas,https://help.humand.co/hc/es-419/articles/22607436600339--C%C3%B3mo-configuro-pol%C3%ADticas,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,11,39
+tarea:vacaciones:e7d82f529140e85c,Asignación masiva de usuarios por política,Asignación masiva de usuarios por política,,Checklist de módulo,Pendiente,No,Vacaciones y permisos,https://admin.humand.co/vacations,Asignar usuarios,https://help.humand.co/hc/es-419/articles/22607670503955--C%C3%B3mo-realizo-la-asignaci%C3%B3n-de-los-usuarios-correspondientes-a-cada-pol%C3%ADtica,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,12,40
+tarea:vacaciones:222140df2f5489e0,Revisar el saldo de los colaboradores,Revisar el saldo de los colaboradores,,Checklist de módulo,Pendiente,No,Vacaciones y permisos en app.humand.co > Gestión,http://app.humand.co/,Revisar saldos,https://help.humand.co/hc/es-419/articles/38338683596947--C%C3%B3mo-obtener-un-reporte-de-los-saldos-de-mis-colaboradores,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,13,41
+tarea:vacaciones:b41f518cf3707605,Ajustar el saldo masiva o manualmente por política en caso de ser necesario,Ajustar el saldo masiva o manualmente por política en caso de ser necesario,,Checklist de módulo,Pendiente,No,Vacaciones y permisos,https://admin.humand.co/vacations,"https://help.humand.co/hc/es-419/articles/32048168459283--C%C3%B3mo-modificar-manualmente-los-saldos-de-mis-colaboradores
+
+Configurar masivamente saldos",https://help.humand.co/hc/es-419/articles/32048168459283--C%C3%B3mo-modificar-manualmente-los-saldos-de-mis-colaboradores,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,14,42
+tarea:vacaciones:5b886a73bf3baa08,Si se configuraron politicas con dias habiles:,"Si se configuraron politicas con dias habiles:
+
+> Configurar las regiones y luego los días festivos de cada región (asignar a los usuarios a las regiones)",,Checklist de módulo,Pendiente,No,Regiones y sedes,https://admin.humand.co/regions,Configurar regiones y sedes,https://help.humand.co/hc/es-419/sections/26395450868243-Regiones-y-sedes,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,15,43
+tarea:vacaciones:1a8882496f2583e2,Si se configuraron politicas con dias habiles:,"""Si se configuraron politicas con dias habiles:
+
+> Configurar horarios. laborales",,Checklist de módulo,Pendiente,No,Horarios laborales,https://admin.humand.co/work-schedules/collabs,Configurar horarios laborales,https://help.humand.co/hc/es-419/articles/26880169154835--C%C3%B3mo-creo-un-nuevo-horario-laboral,modulo:vacaciones,semana:semana-3,proyecto:optica-la-piramide,Vacaciones,16,44
+tarea:documentos-personales:c7d6dcc14e507748,Encender la app de Documentos personales,"Encender la app de Documentos personales
+Admin - Apps - Encender la llave de Documentos Personales - Guardar",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,9,45
+tarea:documentos-personales:9ca274fb97fae746,"Crear las carpetas (eg. Recibos, Contratos laborales, Sanciones, etc.)","Crear las carpetas (eg. Recibos, Contratos laborales, Sanciones, etc.)
++Nueva carpeta - Nombre - Guardar
+
+Desde los tres puntos a la derecha del nombre de cada carpeta, se podrá editar el nombre de la misma o eliminarla",,Checklist de módulo,Pendiente,No,Documentos Personales,https://admin.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,,,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,10,46
+tarea:documentos-personales:82a39b83a8819be1,Cargar documentos de manera individual,"Cargar documentos de manera individual
+*los archivos siempre tendrán que estar en formato .pdf para que el sistema de Humand los acepte
+
+1. Seleccionar y entrar a la carpeta a la que se subirá el documento
+2. ""Subir documentos""
+3. Seleccionar el archivo .pdf (previamente guardado en la computadora)
+4. Indicar el usuario que será destinatario del documento
+
+Opciones avanzadas:
+
+> Enviar notificación al usuario - al checar esta opción, el usuario recibirá un aviso de que hay un nuevo documento cargado a su nombre
+> Requerir la firma del usuario - al checar esta opción, el colaborador deberá firmar el documento, desde Humand
+Se abrirá una previsualización del documento para poder indicar al sistema en que espacio del .pdf deberá quedar estampada la firma del colaborador, cuando firme
+
+> Firmar en disconformidad - al checar esta opción, el colaborador tiene la potestad de firmar como ""No conforme""",,Checklist de módulo,Pendiente,No,Documentos Personales,https://admin.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,"Cómo cargar documentos de manera individual - Centro de ayuda
+
+Firma de Documentos Personales - Centro de ayuda",https://help.humand.co/hc/es-419/articles/26519678738451--C%C3%B3mo-cargo-documentos-de-manera-individual,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,11,47
+tarea:documentos-personales:b93443f4f5d7157c,Distribución masiva de documentos:,"Distribución masiva de documentos:
+
+A tener en cuenta previo a realizar la carga de documentos en Humand
+
+*El archivo a cargar en la plataforma tiene que estar en formato .zip
+*Dentro de ese archivo .zip, todos los documentos tienen que estar en formato .pdf
+*Para que el sistema entienda quién es el destinatario de cada uno de los documentos - para que Humand pueda leer esta infromación correctamente, el nombre de usuario del colaborador tiene que estar en el nombre del archivo, ejemplo:
+
+- Mi nombre de usuario es hola@humand.co
+- Entonces, mi recibo de sueldo (o cualquier archivo que vaya a subirse a Humand) tiene que titularse, por ejemplo, hola@humand.co_ReciboDeSueldo.pdf
+
+Cómo cargar los documentos:
+
+1. Desde el menú desplegable al lado de ""+ Nueva carpeta"", seleccionar ""Distribución masiva (.zip)""
+2. Seleccionar, desde el menú desplegable, la carpeta destino de los documentos que se subirán y hacer clic en ""Siguiente""
+3. Cargar el archivo
+4. Seleccionar ""Configuración avanzado"" e indicar caracter divisor y posición del nombre usuario en el nombre del archivo
+
+> Siguiendo con el ejemplo: en este caso, en caracter divisor es el guión bajo ""_"" y el nombre de usuario (hola@humand.co) se encuentra en la primera posición
+
+5. Clic en ""Siguiente""
+
+Opciones avanzadas:
+
+> Enviar notificación al usuario - al checar esta opción, el usuario recibirá un aviso de que hay un nuevo documento cargado a su nombre
+> Requerir la firma del usuario - al checar esta opción, el colaborador deberá firmar el documento, desde Humand
+Se abrirá una previsualización del documento para poder indicar al sistema en que espacio del .pdf deberá quedar estampada la firma del colaborador, cuando firme
+
+> Firmar en disconformidad - al checar esta opción, el colaborador tiene la potestad de firmar como ""No conforme""
+
+6. Completar
+
+*Darle unos minutos al sistema - desde el ""Historial de carga"" veremos el estado de la carga de los archivos: Completo (todos se cargaron correctamente), Parcial (algunos archivos no se cargaron (haciendo clic en ""Parcial"" podremos ver cuales y por qué razon) o Error (haciendo clic en ""Error"" podremos entender por qué falló la. carga)",,Checklist de módulo,Pendiente,No,Documentos Personales,https://admin.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,Cómo realizar una distribución una distrubición masiva de documentos,https://help.humand.co/hc/es-419/articles/26520070057875--C%C3%B3mo-realizo-una-distribuci%C3%B3n-masiva-de-documentos,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,12,48
+tarea:documentos-personales:c94cd1de4f89136e,Firmar documento:,"Firmar documento:
+1) Acceder a https://app.humand.co/
+2) Navegar a ""Mis documentos"".
+3) Visualizar la sección ""Pendientes de firma"".
+4) Clic en ""Firmar""
+5) Insertar la firma",https://app.humand.co/feed,Checklist de módulo,Pendiente,No,Documentos Personales,https://app.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,,,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,13,49
+tarea:documentos-personales:fcf1c42c1bf4d368,Descargar un documento firmado:,"Descargar un documento firmado:
+1) Acceder a https://admin.humand.co
+2) Hacer clic en la carpeta donde se encuentra el documento.
+3) Utilizar la barra de búsqueda para encontrar el documento por su título o usuario asignado.
+4) Hacé clic en el ícono de los tres puntos (⋮)  y seleccioná ""Descargar"".",https://admin.humand.co/,Checklist de módulo,Pendiente,No,Documentos Personales,https://admin.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,,,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,14,50
+tarea:documentos-personales:adb51c917bb38a35,Eliminar un documento:,"Eliminar un documento:
+1. Ubicá el documento que querés eliminar en la lista utilizando la barra de búsqueda.
+2. Hacé clic en el ícono de los tres puntos (⋮) en la columna ""Acciones"" a la derecha del doucumento.
+3. Seleccioná la opción ""Eliminar"" en el menú desplegable.
+4. Confirmá la eliminación.",,Checklist de módulo,Pendiente,No,Documentos Personales,https://admin.humand.co/documents?page=1&limit=10&order=ASC&orderBy=TITLE,,,modulo:documentos-personales,semana:semana-3,proyecto:optica-la-piramide,Documentos Personales,15,51
+tarea:onboarding:21149836dcfd5eb1,Encender la app de onboarding,Encender la app de onboarding,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,https://help.humand.co/hc/es-419/articles/34140685403923--C%C3%B3mo-activo-el-m%C3%B3dulo-de-Onboarding-en-la-comunidad,modulo:onboarding,semana:semana-3,proyecto:optica-la-piramide,Onboarding,9,52
+tarea:onboarding:c95f02c7143475e1,"Eliminar todas las tareas de onboarding o tenerlas activas para usar como referencia, pero sugerimos crear nuevas en base a sus procesos.","Eliminar todas las tareas de onboarding o tenerlas activas para usar como referencia, pero sugerimos crear nuevas en base a sus procesos.",,Checklist de módulo,Pendiente,No,Onboarding,https://admin.humand.co/onboarding,,,modulo:onboarding,semana:semana-3,proyecto:optica-la-piramide,Onboarding,10,53
+tarea:onboarding:595828a66be015ca,"1. Crear primera una categoria general y luego las tareas por categoria (Como ejemplos de categoria pueden usar ""Antes de la primer semana; primera semana; primer mes, etc.)       ","1. Crear primera una categoria general y luego las tareas por categoria (Como ejemplos de categoria pueden usar ""Antes de la primer semana; primera semana; primer mes, etc.)                                                                                                                                                     >Cada una requiere un título y un ícono..",,Checklist de módulo,Pendiente,No,Onboarding,https://admin.humand.co/onboarding,Crear categorías,https://help.humand.co/hc/es-419/articles/26510188334483--C%C3%B3mo-creo-un-Onboarding-para-nuevos-colaboradores,modulo:onboarding,semana:semana-3,proyecto:optica-la-piramide,Onboarding,11,54
+tarea:onboarding:0795791dea1703cd,2. Crear tarea,"2. Crear tarea
+>Seleccionar título,
+> Dentro de cada tarea seleccionar los videos, archivos, textos, imagenes o link que necesite la tarea. (podemos agregar hipervinculos a videos de youtube, o agregar textos introductorios)
+
+3. Seleccionar la segmenteacion deseada
+
+4. Seleccionar la asignación automática
+> Fecha de contratación quiere decir que la tarea se va a asignar en el dia de contratación del colaborador, campo que está dentro del perfil cuando se crea el usuario.
+> Ahora mismo refiere a asignar la tarea a toda la audiencia sin improtar fecha de contratación6. Guardar el formulario/cuestionario
+> Rango ango refiere a asignar la tarea en base a la fecha de contratación pero permite ""jugar"" con un rango por si creamos el usuario tarde o temprano, por lo cual es recomendable usar este)
+
+5. Guardar la tarea.
+
+6. Podemos ahora a cada tarea ""asociar cuestionario"" que permite crear un formulario dentro de la tarea para que el colaborador suba sus archivos, firme documentos, o complete campos del formulario en base a sus tareas y sus procesos de onboarding.
+
+7. Si el formulario es en formato pdf, recomendamos subirlo en formato pdf en el módulo de ""formularios"", con sus campos para rellenar, y luego copiar el enlace del formulario, y pegarlo como hipervinculo en la tarea de onboarding, para que rediriga a los colaboradores a completar ese pdf.
+
+8. Sus tareas de onboarding quedaron listas.
+
+Tip: Para probar si están bien configuradas, pueden asignarselas individualmente a sus perfiles. Para ello, dirigase al módulo de usuarios desde el admin, entrar en su perfil y aparece una seccion de onboarding y formularios. Ahi seleccionar individualmente la tarea o tareas a asignar y quedarán listas para completar desde la app.",https://help.humand.co/hc/es-419/articles/25753972192531--C%C3%B3mo-creo-un-formulario-tipo-PDF,Checklist de módulo,Pendiente,No,Onboarding,https://admin.humand.co/onboarding,Crear tareas,https://help.humand.co/hc/es-419/articles/26510468154771--C%C3%B3mo-creo-una-tarea,modulo:onboarding,semana:semana-3,proyecto:optica-la-piramide,Onboarding,12,55
+tarea:archivos:9aa09e677d1a78b1,Prender app Archivos,Prender app Archivos,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:archivos,,proyecto:optica-la-piramide,Archivos,9,56
+tarea:archivos:12cdb63f63e8e3c5,"Clickear en la flechita al lado de ""Subir Archivos"" en ""Nueva Carpeta","Clickear en la flechita al lado de ""Subir Archivos"" en ""Nueva Carpeta""",,Checklist de módulo,Pendiente,No,Archivos,https://admin.humand.co/files?page=1&limit=10&order=DESC&orderBy=UPDATED_AT,Subir archivos,https://help.humand.co/hc/es-419/articles/26512677548947--C%C3%B3mo-subo-archivos,modulo:archivos,,proyecto:optica-la-piramide,Archivos,10,57
+tarea:archivos:4d1a7d678db20823,"Escribir nombre de la carpeta y luego ""Crear","Escribir nombre de la carpeta y luego ""Crear""",,Checklist de módulo,Pendiente,No,Archivos,https://admin.humand.co/files?page=1&limit=10&order=DESC&orderBy=UPDATED_AT,Subir archivos,https://help.humand.co/hc/es-419/articles/26512677548947--C%C3%B3mo-subo-archivos,modulo:archivos,,proyecto:optica-la-piramide,Archivos,11,58
+tarea:archivos:bdd8f938998ecea6,"Luego, dentro de la carpeta clickear ""Subir Archivos"" y arrastrar o cargar desde el ordenador los archivos correspondientes. También, esto puedo hacerse sin necesidad de estar dent","Luego, dentro de la carpeta clickear ""Subir Archivos"" y arrastrar o cargar desde el ordenador los archivos correspondientes. También, esto puedo hacerse sin necesidad de estar dentro de una carpeta, sino ""soltar"" los archivos directo en la app.",,Checklist de módulo,Pendiente,No,Archivos,https://admin.humand.co/files?page=1&limit=10&order=DESC&orderBy=UPDATED_AT,Subir archivos,https://help.humand.co/hc/es-419/articles/26512677548947--C%C3%B3mo-subo-archivos,modulo:archivos,,proyecto:optica-la-piramide,Archivos,12,59
+tarea:archivos:acfa7aa1b01b92f5,"Audiencia: podemos elegir segmentos, usuarios específicos o a todos los usuarios para que visualicen esos archivos.","Audiencia: podemos elegir segmentos, usuarios específicos o a todos los usuarios para que visualicen esos archivos.",,Checklist de módulo,Pendiente,No,Archivos,https://admin.humand.co/files?page=1&limit=10&order=DESC&orderBy=UPDATED_AT,Subir archivos,https://help.humand.co/hc/es-419/articles/26512677548947--C%C3%B3mo-subo-archivos,modulo:archivos,,proyecto:optica-la-piramide,Archivos,13,60
+tarea:archivos:ae22ecc633fa8ec0,Guardar,Guardar,,Checklist de módulo,Pendiente,No,Archivos,https://admin.humand.co/files?page=1&limit=10&order=DESC&orderBy=UPDATED_AT,Subir archivos,https://help.humand.co/hc/es-419/articles/26512677548947--C%C3%B3mo-subo-archivos,modulo:archivos,,proyecto:optica-la-piramide,Archivos,14,61
+tarea:gestion-de-servicios:a53eb206b647faa9,Encender la app de Gestión de Servicios,Encender la app de Gestión de Servicios,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,9,62
+tarea:gestion-de-servicios:e9722818ac2f0da4,En Gestión de Agentes podrás:,"En Gestión de Agentes podrás:
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1) Asignar en ""agentes"": desde ""crear agentes"" podrás elegir a uno o a todos los usuarios que queremos que puedan responder a las solicitudes",,Checklist de módulo,Pendiente,No,Gestion de Servicios - Agentes,https://admin.humand.co/service-management/agent-management,,,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,10,63
+tarea:gestion-de-servicios:07d6a62acb48e9ca,2) Crear “Mesas de ayuda y grupos de agentes”. Esta funcionalidad nos permite organizar agentes en equipos de trabajo coordinados.,2) Crear “Mesas de ayuda y grupos de agentes”. Esta funcionalidad nos permite organizar agentes en equipos de trabajo coordinados.,,Checklist de módulo,Pendiente,No,Mesas de ayuda,https://admin.humand.co/service-management/agent-management/help-desks,Gestionar mesas de ayuda,https://help.humand.co/hc/es-419/articles/42993209407123--C%C3%B3mo-crear-y-gestionar-mesas-de-ayuda,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,11,64
+tarea:gestion-de-servicios:3b9ef36db52256fb,"> Para cada mesa de ayuda, se asignan uno o varios coordinadores, quienes podrán supervisar las mismas.","> Para cada mesa de ayuda, se asignan uno o varios coordinadores, quienes podrán supervisar las mismas.
+> Dentro de cada mesa de ayuda, habrá diferentes grupos de agentes.
+
+Para comenzar a crear y configurar las mesas de ayuda debes seguir los pasos indicados a continuación:
+
+1. + Nueva mesa de ayuda"".
+2. Establecer el nombre de la mesa y asignar quienes serán los coordinadores responsables de la misma (los cuales podemos filtrar por segmentación). Es importante aclarar que los coordinadores deben ser agentes previamente creados en el sistema. Una vez seleccionados los coordinadores haremos click en “Crear”.
+3 ¡Y listo! Una vez asignados los coordinadores de una mesa de ayuda, podrán acceder al Panel de Coordinador donde visualizarán las métricas y detalles de las solicitudes gestionadas por los agentes que tienen a cargo.",,Checklist de módulo,Pendiente,No,,,,,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,12,65
+tarea:gestion-de-servicios:3091d6b9ec4f681b,"Crear en ""categorias"" agrupadores de temas de los que vamos a crear solicitudes para poder ayudar al usuario final a encontrar el servicio rapidamente. Cada una requiere un nombre ","Crear en ""categorias"" agrupadores de temas de los que vamos a crear solicitudes para poder ayudar al usuario final a encontrar el servicio rapidamente. Cada una requiere un nombre e ícono",,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear categorías,https://help.humand.co/hc/es-419/articles/35056772818707--C%C3%B3mo-creo-una-categor%C3%ADa-de-servicios,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,13,66
+tarea:gestion-de-servicios:cb82fcf4cbe94e7c,"Tipos de servicios: crearemos las solicitudes que queremos disponibilizar para los usuarios. Para esto primero asignaremos nombre, descripción, categoria, mensaje de respuesta auto","Tipos de servicios: crearemos las solicitudes que queremos disponibilizar para los usuarios. Para esto primero asignaremos nombre, descripción, categoria, mensaje de respuesta automatica y foto de portada (opcional)",,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear servicios,https://help.humand.co/hc/es-419/articles/35012874733843--C%C3%B3mo-creo-un-tipo-de-servicio,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,14,67
+tarea:gestion-de-servicios:aab3f42ebd411f22,Formulario: crear las preguntas que necesitamos que el usuario conteste para resolver su consulta,Formulario: crear las preguntas que necesitamos que el usuario conteste para resolver su consulta,,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear servicios,https://help.humand.co/hc/es-419/articles/35012874733843--C%C3%B3mo-creo-un-tipo-de-servicio,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,15,68
+tarea:gestion-de-servicios:85e4b17c4670cd8b,"Asignación: Podrás elegir entre los agentes o grupos de agentes creados en el paso 1 quienes pueden contestar esta solicitud (aclaración: no tienen que todos contestar, solo uno de","Asignación: Podrás elegir entre los agentes o grupos de agentes creados en el paso 1 quienes pueden contestar esta solicitud (aclaración: no tienen que todos contestar, solo uno de los seleccionados sera el que se lo asigne para resolver)",,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear servicios,https://help.humand.co/hc/es-419/articles/35012874733843--C%C3%B3mo-creo-un-tipo-de-servicio,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,16,69
+tarea:gestion-de-servicios:82ca74cf3888e250,Colaboradores: elegir quienes tendrán acceso a solicitar ese servicio (si un grupo de segmentación o si queremos que lo vea toda la comunidad).,Colaboradores: elegir quienes tendrán acceso a solicitar ese servicio (si un grupo de segmentación o si queremos que lo vea toda la comunidad).,,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear servicios,https://help.humand.co/hc/es-419/articles/35012874733843--C%C3%B3mo-creo-un-tipo-de-servicio,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,17,70
+tarea:gestion-de-servicios:05eb1eea7e0439ca,"Revisión: chequear la información y apretar ""activar"" para que el servicio este visible","Revisión: chequear la información y apretar ""activar"" para que el servicio este visible",,Checklist de módulo,Pendiente,No,Gestion de Servicios,https://admin.humand.co/service-management/catalog,Crear servicios,https://help.humand.co/hc/es-419/articles/35012874733843--C%C3%B3mo-creo-un-tipo-de-servicio,modulo:gestion-de-servicios,semana:semana-4,proyecto:optica-la-piramide,Gestión de servicios,18,71
+tarea:control-de-asistencia:abf4f3b7f332f9c9,Desde: Panel administrador - Apps. - encender el módulo de Control de Asistencia - Guardar,Desde: Panel administrador - Apps. - encender el módulo de Control de Asistencia - Guardar,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Cómo activar el módulo,https://help.humand.co/hc/es-419/articles/30059811449747--C%C3%B3mo-activo-el-m%C3%B3dulo-de-Control-de-Asistencia-en-la-comunidad,modulo:control-de-asistencia,semana:semana-4,proyecto:optica-la-piramide,Control de Asistencia,9,72
+tarea:control-de-asistencia:ae8b2b5da47f92ac,Regiones y sedes - configurar este sector para que el sistema pueda entender si el colaborador realmente está marcando asistencia desde su lugar de trabajo,"Regiones y sedes - configurar este sector para que el sistema pueda entender si el colaborador realmente está marcando asistencia desde su lugar de trabajo
+
+1) Crear las regiones
+
+Regiones y sedes - Agregar región - Colocar el nombre (ejemplo: Argentina) - Opcionalmente, agregar una descripción de la región - Si los hay, sumar los festivos (si no hay festivos, saltear este paso): estos son los días libres (no laborales) que existirán en el año, podemos ver los festivos ya cargados en Humand desde ""Importar festivos"" o sumar los propios (o los que falten en el listado de Humand) desde ""+Añadir festivos"" - *Personas: asignar a los colaboradores que serán incluidos en esta región - Finalizamos y listo! La region ya está creada
+
+*Personas: podemos asignar de tres maneras diferentes
+A - Todos los colaboradores: suma a todos los colaboradores cargados en la comunidad
+B - Selecciona colaboradores específicos: con esta opción, podremos elegir a los colaboradores individualmente o seleccionar distintas segmentaciones",,Checklist de módulo,Pendiente,No,Regiones y sedes,https://admin.humand.co/regions,Regiones y sedes,https://help.humand.co/hc/es-419/sections/26395450868243-Regiones-y-sedes,modulo:control-de-asistencia,semana:semana-4,proyecto:optica-la-piramide,Control de Asistencia,11,73
+tarea:control-de-asistencia:667f0394247a9afd,2) Crear las sedes,"2) Crear las sedes
+
+Una vez que la región ya está creada, debemos agregar sedes dentro de la misma. Las sedes son los lugares de trabajo (oficinas, plantas, coworks, etc.)
+
+Regiones y sedes - Buscamos la región en la que queremos agregar una sede y hacemos click en los tres pintitos verticales a la derecha del nombre de la sede - Seleccionamos ""Editar"" - Dirigirse a la sección ""Sedes"" - Seleccionar ""+ Agregar sede"" - Colocar el nombre y la descipción (opcional) - Siguiente - Configurar la ubicación: se detalla la dirección exacta de la sede para que el sistema pueda reconocer, vía geolocalización, que la persona está realmente marcando su asistencia desde el lugar de trabajo - Asignaciones: se asigna a las personas (notar que ahora el ""todos los colaboradores"" solo incluirá al total de personas que están comprendidas dentro de la Región)
+
+Listo!",,Checklist de módulo,Pendiente,No,Regiones y sedes,https://admin.humand.co/regions,Regiones y sedes,https://help.humand.co/hc/es-419/sections/26395450868243-Regiones-y-sedes,modulo:control-de-asistencia,semana:semana-4,proyecto:optica-la-piramide,Control de Asistencia,12,74
+tarea:control-de-asistencia:03366827d080ed76,Horarios laborales - configurar este sector para que el sistema reconozca cuales son los días y el horario de trabajo de cada uno de los colaboradores,"Horarios laborales - configurar este sector para que el sistema reconozca cuales son los días y el horario de trabajo de cada uno de los colaboradores
+
+Crear los horarios, desde el sector de ""Lista de horarios""
+
+De forma manual: útil cuando hay pocos horarios o todos los colaboradores tienen el mismo horario laboral
+
+Lista de horarios - Nuevo horario - Crear horario - Colocar nombre y descripción opcional - *Configurar la jornada - *Personas: asignar a los colaboradores que serán incluidos en esta región - Finalizamos y listo!
+
+*Configuración de la jornada
+A - Confirar los días en los que trabajan las personas que estarán incluidas dentro de este horario
+B - Configurar el horario de trabajo: si el horario difiere según el día, hacerlo desde ""Horario personalizado"". Si la persona tiene un horario nocturno debemos crear un horario personalizado en dos partes, por ejemplo si la persona trabaja de 19:00 a 08:00 hs el horario debe ser cargado de 19:00 a 23:59 y de 00:00 a 08:00 hs.
+
+*Personas: podemos asignar de tres maneras diferentes
+A - Todos los colaboradores: suma a todos los colaboradores cargados en la comunidad
+B - Selecciona colaboradores específicos: con esta opción, podremos elegir a los colaboradores individualmente o seleccionar distintas segmentaciones
+
+Carga masiva de horarios: útil cuando tenemos muchos horarios laborales distintos o un horario distinto por colaborador
+
+Lista de horarios - Nuevo horario - Carga masiva de horarios - Descargar la planilla - *Completar los datos en la planilla: leer los tips para hacerlo correctamente, en el paso (2) del proceso en Humand - Subir la planilla - Completar - Listo!
+
+*Completar la planilla
+A - La columna de ""Usuario"" se completa con el nombre de usuario en Humand
+B - Si se desea colocar un horario cortado, por ejemplo indicando la hora libre de almuerzo, se debe separa el horario con un "" ; "" - ejemplo, si el colaborador almuerza de 13:00 a 14:00 hs, el horario debe cargarse como 09:00, 13:00 ; 14:00, 18:00.
+
++ Notar que si realizamos una carga masiva de horarios, la columna de ""Nombre"" en el sector de ""Lista de horarios"" en Humand, aparecerá ""Sin nombre"", por lo cual es importante guardar bien la planilla completada",,Checklist de módulo,Pendiente,No,Horarios Laborales,https://admin.humand.co/work-schedules/collabs,Horarios laborales,https://help.humand.co/hc/es-419/sections/30082349290899-Horarios-Laborales,modulo:control-de-asistencia,semana:semana-4,proyecto:optica-la-piramide,Control de Asistencia,13,75
+tarea:control-de-asistencia:cb4fc7539964e62c,Control de Asistencia - Políticas de marcaje y Terminales Kiosk,"Control de Asistencia - Políticas de marcaje y Terminales Kiosk
+
+1) Políticas de marcaje - configuramos de qué manera deben marcar su asistencia los colaboradores
+
+Opción (1): política básica
+Nueva política - Colocar nombre y descripción (opcional) - En ""métodos de marcaje del reloj"" no colocar nada y hacer click en ""Siguiente"" - De quererse, activar las notificaciones - *Asignar colaboradores - Listo!
+
+Opción (2): reconocimiento facial
+Nueva política - Colocar nombre y descripción (opcional) - Prender la opción ""Humand App"" - Activar la opción de reconocimiento facial - Activar las notificaciones - *Asignar colaboradores - Listo!
+
+Opción (3): Humand Kiosk
+Nueva política - Colocar nombre y descripción (opcional) - Prender la opción ""Humand App"" - Activar Humand Kiosk - *Asignar colaboradores - Listo!
+
+*Personas: podemos asignar de tres maneras diferentes
+A - Todos los colaboradores: suma a todos los colaboradores cargados en la comunidad
+B - Selecciona colaboradores específicos: con esta opción, podremos elegir a los colaboradores individualmente o seleccionar distintas segmentaciones",,Checklist de módulo,Pendiente,No,Control Horario - Políticas de Marcaje,https://admin.humand.co/time-tracking/policies,Políticas de marcaje,https://help.humand.co/hc/es-419/articles/36989555556371--C%C3%B3mo-funcionan-las-pol%C3%ADticas-de-marcaje,modulo:control-de-asistencia,semana:semana-4,proyecto:optica-la-piramide,Control de Asistencia,14,76
+tarea:formularios:11da8d7905f1cb44,Encender la app formularios,"Encender la app formularios
+Admin - Apps - Encender la llave de Formularios - Guardar",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:formularios,,proyecto:optica-la-piramide,Formularios,9,77
+tarea:formularios:5becb2dc3b3df206,Definir que personas van a poder crear formularios y otorgarles los permisos necesarios,"Definir que personas van a poder crear formularios y otorgarles los permisos necesarios
+Admin - Usuarios - Buscar el nombre de la persona que podrá gestionar el módulo - Ruedita de la derecha - Permisos - Gestionar formularios - Guardar",,Checklist de módulo,Pendiente,No,Usuarios,https://admin.humand.co/users,Permisos usuarios,https://help.humand.co/hc/es-419/articles/28759765998483--C%C3%B3mo-edito-los-permisos-de-un-usuario,modulo:formularios,,proyecto:optica-la-piramide,Formularios,10,78
+tarea:formularios:b0535c4d86cc9b19,Revisar los ejemplos cargados en Hu y desactivar o eliminar aquellos formularios que no sean de interés,Revisar los ejemplos cargados en Hu y desactivar o eliminar aquellos formularios que no sean de interés,,Checklist de módulo,Pendiente,No,Formularios,https://admin.humand.co/forms,https://help.humand.co/hc/es-419/sections/21686518989587-Formularios,https://help.humand.co/hc/es-419/sections/21686518989587-Formularios,modulo:formularios,,proyecto:optica-la-piramide,Formularios,11,79
+tarea:formularios:f82edca84c75ffb7,"Crear los formularios necesarios desde ""+ Nuevo formulario","Crear los formularios necesarios desde ""+ Nuevo formulario""
+1) Tipo regular - se crean directamente desde Humand
+2) Tipo PDF - se sube a Humand un pdf que tengan descargado en la computadora y le indicamos al sistema los campos que el usuario deberá completar
+
+*En caso de que el formulario necesite aprobación, la misma se configura desde el sector ""Aprobación y Seguimiento"" - podemos crear un flujo de aprobación
+
++Desde el sector de ""Ajustes"", definir:
+a) La cantidad de veces que un colaborador podrá completar el formulario (puedo ser sin límite)
+b) Definir el mensaje automático de respuesta que le llegará al colaborador una vez completado el formulario
+c) Definir la audiencia - (definí si lo pueden ver todos o algunos segmentos en particular)
+
++Último paso: Publicar el formulario
+*Puede ser con o sin notificar -por mail- a los colaboradores",,Checklist de módulo,Pendiente,No,Formularios,https://admin.humand.co/forms,Crear formularios,https://help.humand.co/hc/es-419/sections/21686518989587-Formularios,modulo:formularios,,proyecto:optica-la-piramide,Formularios,12,80
+tarea:formularios:ff7d9af7c1eef3b0,Formularios regulares:,"Formularios regulares:
+1) Título
+
+2) Estructura:
+> Podes elegir si dividirlo en secciones
+> Escribí las preguntas y seleccioná el tipo de respuesta correspondiente (elegir entre opciones, escribir un texto, una fecha, un número, adjunto archivos, etc)
+> Poder establecer respuestas concatenadas según la opción seleccionada haciendo clic en ""Ir a la sección según la respuesta"". De esta manera, podrás guiar a los usuarios hacia secciones específicas en función de sus respuestas.",,Checklist de módulo,Pendiente,No,Formularios,https://admin.humand.co/forms,Formularios regulares,https://help.humand.co/hc/es-419/articles/25752807819539--C%C3%B3mo-creo-un-formulario-tipo-regular,modulo:formularios,,proyecto:optica-la-piramide,Formularios,13,81
+tarea:marketplace:7e836b0e6370f7bb,Prender app MarketPlace,Prender app MarketPlace,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,https://help.humand.co/hc/es-419/articles/26848475061139--C%C3%B3mo-activo-el-m%C3%B3dulo-de-Marketplace-en-la-comunidad,modulo:marketplace,,proyecto:optica-la-piramide,Marketplace,9,82
+tarea:marketplace:c0dc79050ab5b649,Crear publicaciones en el módulo:,"Crear publicaciones en el módulo:
+
+> Precio del artículo.
+> Descripción del producto.
+> Adjuntar una imagen o archivo a la publicación.
+> Seleccionar el tipo de moneda para el artículo.",,Checklist de módulo,Pendiente,No,Marketplace,https://app.humand.co/marketplace,Crear publicaciones,https://help.humand.co/hc/es-419/articles/26849338029075--C%C3%B3mo-creo-publicaciones-en-el-Marketplace-de-la-comunidad,modulo:marketplace,,proyecto:optica-la-piramide,Marketplace,10,83
+tarea:reconocimientos:ab916c2655c47b12,"Seleccionar desde ""apps"" la ruedita al lado de reconocimientos y elegir si tener puntos, ranking y comentarios","Seleccionar desde ""apps"" la ruedita al lado de reconocimientos y elegir si tener puntos, ranking y comentarios",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,9,84
+tarea:reconocimientos:ee0c1267d6a04494,"En reconocimientos agregar las categorias con su: titulo, portada, color y puntos (si estos estan prendidos)","En reconocimientos agregar las categorias con su: titulo, portada, color y puntos (si estos estan prendidos)",,Checklist de módulo,Pendiente,No,Reconocimientos,https://admin.humand.co/acknowledgements,Crear categorías,https://help.humand.co/hc/es-419/articles/26527012328339--C%C3%B3mo-creo-categor%C3%ADas-de-reconocimientos,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,10,85
+tarea:reconocimientos:7f5b54b8914576f7,"En permisos dejar la opción ""recibir reconocimientos"" a los usuarios que queremos que puedan ser reconocidos (normalmente toda la comunidad) --> Seleccionar todos --> boton ""cambia","En permisos dejar la opción ""recibir reconocimientos"" a los usuarios que queremos que puedan ser reconocidos (normalmente toda la comunidad) --> Seleccionar todos --> boton ""cambiar permisos de los usuarios"" --> ""puede recibir reconocimientos: si""",,Checklist de módulo,Pendiente,No,Reconocimientos --> Permisos,https://admin.humand.co/acknowledgements,Recibir reconocimientos,https://help.humand.co/hc/es-419/articles/26648902768787--C%C3%B3mo-configuro-si-un-colaborador-puede-recibir-reconocimientos,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,11,86
+tarea:reconocimientos:8278a8afcb8a083f,"En permisos asignar la cantidad de reconocimientos que los usuarios pueden otorgar a los usuarios que querramos que tengan esta opción (ejemplo solo jefes o gerentes, o toda la com","En permisos asignar la cantidad de reconocimientos que los usuarios pueden otorgar a los usuarios que querramos que tengan esta opción (ejemplo solo jefes o gerentes, o toda la comunidad) -->  Seleccionar todos --> boton ""cambiar permisos de los usuarios"" --> ""cantidad para otorgar: 20"" (o el número que deseen).
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Nota: esto no afecta en los puntajes, sino a cuantas personas se puede reconocer.",,Checklist de módulo,Pendiente,No,Reconocimientos --> Permisos,https://admin.humand.co/acknowledgements,Cantidad que pueden otorgar,https://help.humand.co/hc/es-419/articles/33534744913043--C%C3%B3mo-configuro-la-cantidad-de-reconocimientos-que-tiene-para-otorgar-un-colaborador,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,12,87
+tarea:reconocimientos:e2fa9eee6c3072b4,"En el caso de que NO todos los usuarios tengan cantidad para otorgar recomendamos sacar el permiso de ""dar reconocimientos"" en ""ajustes --> permisos"" y asignarle este permiso manua","En el caso de que NO todos los usuarios tengan cantidad para otorgar recomendamos sacar el permiso de ""dar reconocimientos"" en ""ajustes --> permisos"" y asignarle este permiso manualmente a los usuarios que si tienen cantidad para otorgar (desde usuarios --> permisos)",,Checklist de módulo,Pendiente,No,Ajustes --> Permisos,https://admin.humand.co/settings/general,,,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,13,88
+tarea:reconocimientos:2e38cdc881f12736,"Si tenemos activados los puntos, podemos crear productos a canjear.                                                                                                                 ","Si tenemos activados los puntos, podemos crear productos a canjear.                                                                                                                                                                                                                                                                                                                      Para que el usuario pueda canjear los puntos por productos debe haber activo un periodo de canjes (a configurar en reconocimientos --> periodos).
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Nota: los canjes se realizan desde la app mobile en el perfil del usuario.",,Checklist de módulo,Pendiente,No,Reconocimientos --> Periodos,https://admin.humand.co/acknowledgements,Crear período,https://help.humand.co/hc/es-419/articles/26527008273811--C%C3%B3mo-creo-un-per%C3%ADodo-de-canje,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,14,89
+tarea:reconocimientos:18647dfbf2efbde6,Crear productos:                                                                                                                                                                    ,"Crear productos:                                                                                                                                                                                                                                                                                                                                                                                                           >Nombre del producto
+>Foto del producto
+>Valor en puntos: Es decir, la cantidad de puntos que son necesarios para canjear este producto
+>Descripción del producto",,Checklist de módulo,Pendiente,No,Reconocimientos --> Productos,https://admin.humand.co/acknowledgements,Agregar productos,https://help.humand.co/hc/es-419/articles/26648635494803--C%C3%B3mo-agrego-productos-para-ser-canjeados,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,15,90
+tarea:reconocimientos:d6ad5875b1814493,"Activar la app desde ""apps"" para que los usuarios puedan ver el módulo","Activar la app desde ""apps"" para que los usuarios puedan ver el módulo",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender la app,,modulo:reconocimientos,,proyecto:optica-la-piramide,Reconocimientos,16,91
+tarea:cumpleanos-y-aniversarios:4db5000b77ec626e,Chequear que todos los usuarios tengan cargado la fecha de nacimiento y fecha de contratación (Descargar planilla de usuarios con estos 2 campos),Chequear que todos los usuarios tengan cargado la fecha de nacimiento y fecha de contratación (Descargar planilla de usuarios con estos 2 campos),,Checklist de módulo,Pendiente,No,Usuarios,,Reporte de usuarios,https://help.humand.co/hc/es-419/articles/26059270596499--C%C3%B3mo-descargo-reportes-de-los-usuarios-de-la-comunidad,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,9,92
+tarea:cumpleanos-y-aniversarios:f787558d2fad036e,Activar app de cumpleaños,Activar app de cumpleaños,,Checklist de módulo,Pendiente,No,Apps,,Activar app cumpleaños,https://help.humand.co/hc/es-419/articles/25823826496915--C%C3%B3mo-activo-el-calendario-de-Cumplea%C3%B1os,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,10,93
+tarea:cumpleanos-y-aniversarios:6912b17bd65860b8,Activar app de aniversarios,Activar app de aniversarios,,Checklist de módulo,Pendiente,No,Apps,,Activar app aniversarios,https://help.humand.co/hc/es-419/articles/35295422969875--C%C3%B3mo-activo-el-calendario-de-Aniversarios,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,11,94
+tarea:cumpleanos-y-aniversarios:37b01c11ab8668c0,Elegir horario de notificación de cumpleaños,Elegir horario de notificación de cumpleaños,,Checklist de módulo,Pendiente,No,Apps,,Configurar horario de saludo,https://help.humand.co/hc/es-419/articles/25823864705683--C%C3%B3mo-establezco-el-horario-de-las-notificaciones-de-Cumplea%C3%B1os-y-Aniversarios,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,12,95
+tarea:cumpleanos-y-aniversarios:2750ed2261035d22,Opcional: se puede pedir activar un bot de envio automatico de felicitaciones por chat al usuario en el día de su cumpleaños o aniversario laboral.,Opcional: se puede pedir activar un bot de envio automatico de felicitaciones por chat al usuario en el día de su cumpleaños o aniversario laboral.,,Checklist de módulo,Pendiente,No,Pedir al equipo de Humand,,Enviar felicitaciones,https://help.humand.co/hc/es-419/articles/27010644553363--C%C3%B3mo-enviar-una-felicitaci%C3%B3n-autom%C3%A1tica-por-cumplea%C3%B1os-y-aniversarios,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,13,96
+tarea:cumpleanos-y-aniversarios:f36aaa925a1fb945,Opcional: segmentar cumpleaños a visualizar.,"Opcional: segmentar cumpleaños a visualizar.
+Ejemplo: que los usuarios vean solamente los cumpleaños de su país/ departamentos",,Checklist de módulo,Pendiente,No,Apps,,Segmentar cumpleaños a visualizar,https://help.humand.co/hc/es-419/articles/36601557284755--C%C3%B3mo-puedo-segmentar-las-notificaciones-y-o-las-visualizaciones-de-cumplea%C3%B1os-y-aniversarios,modulo:cumpleanos-y-aniversarios,semana:semana-2,proyecto:optica-la-piramide,Cumpleaños y aniversarios,14,97
+tarea:eventos:295618b91d688606,Prender app Eventos,Prender app Eventos,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:eventos,,proyecto:optica-la-piramide,Eventos,9,98
+tarea:eventos:5d7c363f50e52aea,Tarea pendiente por definir (Eventos #1),Sin descripción en la hoja de origen.,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:eventos,,proyecto:optica-la-piramide,Eventos,10,99
+tarea:eventos:63a06d1748226f03,Tarea pendiente por definir (Eventos #2),Sin descripción en la hoja de origen.,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:eventos,,proyecto:optica-la-piramide,Eventos,11,100
+tarea:eventos:e39749c3858a53a8,Tarea pendiente por definir (Eventos #3),Sin descripción en la hoja de origen.,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:eventos,,proyecto:optica-la-piramide,Eventos,12,101
+tarea:people-experience:5d19bb365e983977,"Activar la app desde ""apps"" para que los usuarios puedan ver el módulo","Activar la app desde ""apps"" para que los usuarios puedan ver el módulo",,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Prender app,https://help.humand.co/hc/es-419/articles/40143098528275--C%C3%B3mo-activo-el-m%C3%B3dulo-de-People-Experience-en-la-comunidad,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,9,102
+tarea:people-experience:206c99973d4ee8d3,Crear departamentos en ajustes --> generales --> departamentos,Crear departamentos en ajustes --> generales --> departamentos,,Checklist de módulo,Pendiente,No,Ajustes,https://admin.humand.co/settings/general,Tutorial,https://help.humand.co/hc/es-419/articles/32312668601363--C%C3%B3mo-realizar-una-carga-masiva-de-departamentos,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,10,103
+tarea:people-experience:4730065d72e0d494,Asignar usuarios desde usuarios --> asignación masiva de departamentos,Asignar usuarios desde usuarios --> asignación masiva de departamentos,,Checklist de módulo,Pendiente,No,Usuarios,https://admin.humand.co/users,Tutorial,https://help.humand.co/hc/es-419/articles/32313620465683--C%C3%B3mo-realizar-una-asignaci%C3%B3n-masiva-de-departamentos,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,11,104
+tarea:people-experience:d4ad320bc97aa0e7,Crear preguntas y dimensiones en el banco de preguntas (o directamente en la encuesta luego),"Crear preguntas y dimensiones en el banco de preguntas (o directamente en la encuesta luego)
+
+Dimensiones: tematicas por las cuales agrupamos preguntas. Ejemplo si tenemos 3 preguntas de liderazgo, a todas les agregamos la dimensión ""liderazgo"" para poder ver los resultados promedio y luego de cada pregunta individual.
+
+Preguntas: Al crear una nueva pregunta indicar la dimensión de esa pregunta, luego elegir tipo de pregunta y si queremos que sea obligatoria y si queremos que puedan agregar comentarios.
+
+Recomendamos utilizar las preguntas de tipo ""acuerdo/desacuerdo"" (escala de Likert) ya que facilita la identificación de áreas de mejora y la toma de decisiones informadas para optimizar la experiencia general",https://www.questionpro.com/blog/es/que-es-la-escala-de-likert-y-como-utilizarla/,Checklist de módulo,Pendiente,No,People Experience --> Banco de preguntas,https://admin.humand.co/people-experience/questions-bank,Como crear una encuesta,https://help.humand.co/hc/es-419/articles/30119254556307--C%C3%B3mo-creo-una-encuesta-de-experiencia,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,12,105
+tarea:people-experience:3323cfe47d44bf95,Cómo crear una encuesta de People Experience en la plataforma,"Cómo crear una encuesta de People Experience en la plataforma
+1. Hacé clic en el botón ""+ Nueva encuesta"" en la esquina superior derecha.",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,13,106
+tarea:people-experience:59ae4c87afe00ebb,2. Configurar la información general de la encuesta,"2. Configurar la información general de la encuesta
+a. Título de la encuesta
+b. Descripción",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,14,107
+tarea:people-experience:c1bd09caf4308224,3. Agregar preguntas,"3. Agregar preguntas
+a. Agregar eNPS si desean (para entender cómo se sienten los colaboradores respecto a su experiencia laboral, y si estarían dispuestos a recomendar la empresa como un buen lugar para trabajar. )
+         --> se puede elegir si deseamos que agreguen comentarios y si es obligatoria
+b. Agregar preguntas (para elegir las previamente creadas en el banco de preguntas apretar en la flecha en el lado superior derecho)",https://help.humand.co/hc/es-419/articles/40152251881107--Qu%C3%A9-es-el-eNPS-y-para-qu%C3%A9-lo-utilizamos,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,15,108
+tarea:people-experience:2203c8a4b97e685f,4. Participantes: elegir si van a participar todos los usuarios o seleccionarlos por segmentación (tener en cuenta que solo se agregan los usuarios que estan en dicha segmentación ,"4. Participantes: elegir si van a participar todos los usuarios o seleccionarlos por segmentación (tener en cuenta que solo se agregan los usuarios que estan en dicha segmentación antes de iniciar la encuesta, con los datos que tienen en ese momento (jefe, segmentación, departamento, etc)",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,16,109
+tarea:people-experience:fcb1c31e16c917fa,5. Atributos de participantes: revisar que información falta y agregarla antes de activar la encuesta (lo que se active luego no va a estar disponible para los reportes),5. Atributos de participantes: revisar que información falta y agregarla antes de activar la encuesta (lo que se active luego no va a estar disponible para los reportes),,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,17,110
+tarea:people-experience:872732cd083d7f38,6. Resumen: revisar todos los datos de la encuesta.,"6. Resumen: revisar todos los datos de la encuesta.
+Se puede activar en el momento o guardar como borrador (luego de apretar ""activar encuesta"" estan ambas opciones)
+
+Si se guarda como borrador, se puede volver a el resumen para activar la encuesta (no se puede programar que se active en otro momento)",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,18,111
+tarea:people-experience:360b244a1ed5b7ef,Una vez activada la encuesta en resultados iremos viendo las métricas actualizadas hasta el momento.,"Una vez activada la encuesta en resultados iremos viendo las métricas actualizadas hasta el momento.
+
+Desde ""resultados"" veremos una opción de enviar recordatorio a todos los que aun no han contestado.
+
+Si queremos exportar la información podemos hacerlo desde ""mapa de calor"" en el boton azul ""Exportar""",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,,,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,19,112
+tarea:people-experience:02d0f79421c3239d,"Para finalizar la encuesta, podemos entrar a la encuesta y apretar ""más opciones"" (arriba a la derecha) ""finalizar encuesta"".","Para finalizar la encuesta, podemos entrar a la encuesta y apretar ""más opciones"" (arriba a la derecha) ""finalizar encuesta"".
+Tener en cuenta que una vez finalizada no se puede volver a activar, y ningun usuario podra agregar una respuesta.",,Checklist de módulo,Pendiente,No,People Experience --> Todas las encuestas,https://admin.humand.co/people-experience/surveys,Finalizar la encuesta,https://help.humand.co/hc/es-419/articles/30129464414995--C%C3%B3mo-finalizo-una-encuesta-de-experiencia,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,20,113
+tarea:people-experience:30c05da1a697b6ec,"Para cuidar el anonimato, el umbral de anonimato por default es de 3 usuarios para ver una segmentación (ejemplo equipo, antiguedad), y 10 para ver comentarios. Para cambiarlo pedi","Para cuidar el anonimato, el umbral de anonimato por default es de 3 usuarios para ver una segmentación (ejemplo equipo, antiguedad), y 10 para ver comentarios. Para cambiarlo pedirle a tu account manager de Humand.",https://help.humand.co/hc/es-419/articles/36564184954643--C%C3%B3mo-funciona-el-umbral-de-anonimato,Checklist de módulo,Pendiente,No,-,,Resultados,https://help.humand.co/hc/es-419/articles/25881150574867--C%C3%B3mo-descargo-el-reporte-de-una-encuesta,modulo:people-experience,,proyecto:optica-la-piramide,People Experience,21,114
+tarea:evaluacion-de-desempeno:0193ab2dae24852d,Prender app Evaluación de desempeño,Prender app Evaluación de desempeño,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,Activar app,https://help.humand.co/hc/es-419/articles/39246090588435--C%C3%B3mo-activo-el-m%C3%B3dulo-de-Desempe%C3%B1o-en-la-comunidad,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,9,115
+tarea:evaluacion-de-desempeno:a68c63a7e7399194,"Ir al módulo ""evaluación de desempeño"" en el panel administrador y clickear en ""preguntas"". Allˆ, podrás crear todas las preguntas de tus evaluaciones que quedarán alojadas en ese ","Ir al módulo ""evaluación de desempeño"" en el panel administrador y clickear en ""preguntas"". Allˆ, podrás crear todas las preguntas de tus evaluaciones que quedarán alojadas en ese banco de preguntas.",,Checklist de módulo,Pendiente,No,Evaluación de Desempeño --> Preguntas,https://admin.humand.co/performance/questions,,,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,10,116
+tarea:evaluacion-de-desempeno:c48f9e838712d2ec,"Clickear ""crear pregunta"". Y tipear el título, descripción de la misma y el tipo de respuesta (puntaje, opción única u opción múltiple. Sólo las preguntas de tipo puntaje arrojaran","Clickear ""crear pregunta"". Y tipear el título, descripción de la misma y el tipo de respuesta (puntaje, opción única u opción múltiple. Sólo las preguntas de tipo puntaje arrojaran al final de la evaluación un resultado numérico. A cada pregunta puedes activarle comentarios o no, y que sean obligatorios.",,Checklist de módulo,Pendiente,No,Evaluación de Desempeño --> Preguntas,https://admin.humand.co/performance/questions,Crear preguntas,https://help.humand.co/hc/es-419/articles/26765095242003--C%C3%B3mo-creo-una-pregunta,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,11,117
+tarea:evaluacion-de-desempeno:dc6cd733846f8bf6,"Una vez creadas tus preguntas, clickear el botón dentro de ""Plantillas"" de ""Crear Plantillas"" para estructurar la evaluación.","Una vez creadas tus preguntas, clickear el botón dentro de ""Plantillas"" de ""Crear Plantillas"" para estructurar la evaluación.
+
+1) Agregar titulo e instrucciones a la plantilla y luego seleccionar desde el banco de preguntas que preguntas tendrá la plantilla, o bien puede crearlas aquí mismo desde ""crear pregunta"". Por último, el usuario podrá activar la inclusión de objetivos o no en la evaluación. Una vez activo debe seleccionar con que tipo de respuesta se responderán los objetivos (acepta cualquiera de los tipos de respuesta actualmente existentes para las preguntas).
+""A considerar antes de comenzar a configurar el módulo: Revisar con el líder de implementación correspondiente
+
+2) Activar o no la inclusión de objetivos o no en la evaluación. Una vez activo debe seleccionar con que tipo de respuesta se responderán los objetivos (acepta cualquiera de los tipos de respuesta actualmente existentes para las preguntas).",,Checklist de módulo,Pendiente,No,Evaluación de Desempeño --> Plantillas,https://admin.humand.co/performance/templates,Crear plantillas,https://help.humand.co/hc/es-419/articles/26764975653523--C%C3%B3mo-creo-una-plantilla,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,12,118
+tarea:evaluacion-de-desempeno:2b4af65a592ac814,"Por último, haremos click en ""ciclos de evaluación"" y  en ""nuevo ciclo de evaluación"". Luego, deberás seguir los siguientes pasos:","Por último, haremos click en ""ciclos de evaluación"" y  en ""nuevo ciclo de evaluación"". Luego, deberás seguir los siguientes pasos:
+
+1. Nombre de la evaluación.
+
+2. Elegir los evaluados, ya sea individualmente, a todos nuestros colaboradores o según grupos de segmentación.""A considerar antes de comenzar a configurar el módulo: Revisar con el líder de implementación correspondiente
+
+3. Elegir la dirección de la evaluación entre descendente, autoevaluación, evaluación ascendente, entre pares o evaluación de externos.",,Checklist de módulo,Pendiente,No,Evaluación de Desempeño --> Ciclos de Evaluación,https://admin.humand.co/performance/cycles,Iniciar ciclo de evaluación,https://help.humand.co/hc/es-419/sections/26763849007251-Desempe%C3%B1o,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,13,119
+tarea:evaluacion-de-desempeno:6e5058ee0f00b261,"Para cada evaluación, deberemos elegir que plantilla deberá responder cada evaluador.","Para cada evaluación, deberemos elegir que plantilla deberá responder cada evaluador.
+
+1. En un ciclo descendente podremos elegir a. si el lider solo completa el formulario, o si además de completarlo debe enviar un resumen, b. si el líder puede ver evaluaciones de otras direcciones en cualquier momento o no, c. si al finalizar el ciclo se compartirá o no la evaluación con el colaborador.
+
+
+El ciclo descendente y la autoevaluación son los únicos que arrojan un puntaje (si incluimos preguntas con respuestas de tipo puntaje) y que podrán incluir objetivos a evaluar.
+
+
+2. En un ciclo ""entre pares"" podrás elegir si: a los evaluadores los seleccionan los administradores o b. si los seleccionan los jefes directos de los evaluados. En uno ""ascendente"" podrás limitar a los nuevos ingresantes a no participar, y también podrás seleccionar compartir el nombre del evaluador visible o no,.
+
+3. En uno ""ascendente"" podrás limitar a los nuevos ingresantes a no participar, y también podrás seleccionar compartir el nombre del evaluador visible o no.                                                                                                                                                                                                                                                                                                                                                                                                              4. En un ciclo ""de externos"" podrás elegir si: 1 los evaluadores los seleccionan los administradores o 2. si los seleccionan los jefes directos de los evaluados.",,Checklist de módulo,Pendiente,No,Evaluación de Desempeño --> Ciclos de Evaluación,https://admin.humand.co/performance/cycles,,,modulo:evaluacion-de-desempeno,,proyecto:optica-la-piramide,Evaluación de desempeño,14,120
+tarea:objetivos:d416a691f7b4540a,Encencer módulo de objetivos,Encencer módulo de objetivos,,Checklist de módulo,Pendiente,No,Apps,,,,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,9,121
+tarea:objetivos:09dfedc134cd805a,"Ir al módulo ""objetivos"" en el panel administrador y crear un nuevo ciclo de objetivos. Allˆ, podrás crear todos los ciclos de objetivos que necesites (generalmente tienen el mismo","Ir al módulo ""objetivos"" en el panel administrador y crear un nuevo ciclo de objetivos. Allˆ, podrás crear todos los ciclos de objetivos que necesites (generalmente tienen el mismo rango de tiempo que las evaluaciones de desempeño (ejemplo: de enero a diciembre).",,Checklist de módulo,Pendiente,No,Objetivos --> Ciclo,https://admin.humand.co/goals,Crear ciclo de objetivos,https://help.humand.co/hc/es-419/articles/29165395594771--C%C3%B3mo-creo-un-nuevo-ciclo-de-objetivos,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,10,122
+tarea:objetivos:ec66dd7b03f7644b,"En la pestaña de ""Configuración"" podrás:","En la pestaña de ""Configuración"" podrás:
+1) Fórmulas personalizadas: Configurar rangos y fórmulas que te permitirán evaluar los objetivos de tus colaboradores de una forma más personalizada.
+2) Flujo de aprobación: Los objetivos deberán ser aprobados por el líder para entrar en vigencia. Si esta opción se desactiva, el líder y el colaborador podrán editarlos libremente sin necesidad de aprobación.
+3) Edición del líder: El líder podrá modificar los objetivos una vez aprobados. Si esta opción se desactiva, ningún usuario podrá editarlos tras su aprobación.",,Checklist de módulo,Pendiente,No,Objetivos --> Configuración,https://admin.humand.co/goals,Crear ciclo de objetivos,https://help.humand.co/hc/es-419/articles/29165395594771--C%C3%B3mo-creo-un-nuevo-ciclo-de-objetivos,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,11,123
+tarea:objetivos:6c1e9092008f7601,"Una vez creada el ciclo, TODOS LOS OBJETIVOS deberán ser creados desde la aplicación, ya sea en formato web o en formato mobile (desde el celular).","Una vez creada el ciclo, TODOS LOS OBJETIVOS deberán ser creados desde la aplicación, ya sea en formato web o en formato mobile (desde el celular).
+Encontrarás 3 secciones: 1) Mis objetivos ; 2) Mi equipo ; 3) General",,Checklist de módulo,Pendiente,No,Objetivos --> App,https://app.humand.co/goals,Crear objetivos,https://help.humand.co/hc/es-419/articles/30015032657299--C%C3%B3mo-creo-un-objetivo,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,12,124
+tarea:objetivos:3586fe253d11c1c2,1) Mis objetivos:,"1) Mis objetivos:
+Podrás crear, gestionar y actualizar tus objetivos personales. Para crearlos, simplemente seleccionar ""Crear Objetivo"" y deberás seleccionar un título, el ciclo, la categoría (porcentual, binario, numérico, monetario), fecha de inicio, fecha de fin, responsable, criticidad y guardarlo. Siempre podrás ir agregando el progreso desde los 3 puntitos, seleccionado ""ir al objetivo""",,Checklist de módulo,Pendiente,No,Objetivos --> App,https://app.humand.co/goals,,,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,13,125
+tarea:objetivos:5ca860f23aaa6c37,2) Mi equipo:,"2) Mi equipo:
+Podrás crear, gestionar y actualizar los objetivos de tu equipo. Para crearlos, simplemente seleccionar ""Crear Objetivo"" y deberás seleccionar un título, el ciclo, la categoría (porcentual, binario, numérico, monetario), fecha de inicio, fecha de fin, responsable, criticidad y guardarlo. Siempre podrás ir agregando el progreso desde los 3 puntitos, seleccionado ""ir al objetivo""
+Además podrás entrar en cada colaborador, y editar los pesos de cada objetivo.",,Checklist de módulo,Pendiente,No,Objetivos --> App,https://app.humand.co/goals,,,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,14,126
+tarea:objetivos:b83fa11c69dc0ed3,3) General:,"3) General:
+Podrás crear, gestionar y actualizar los objetivos de tu equipo y los personales.",,Checklist de módulo,Pendiente,No,Objetivos --> App,https://app.humand.co/goals,,,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,15,127
+tarea:objetivos:045d8176f3a0ccf7,Recordar que podemos incluir los objetivos en la evaluación de desempeño para ponerles un puntaje manualmente o que se calcule automaticamente en base al progreso de cada objetivo.,Recordar que podemos incluir los objetivos en la evaluación de desempeño para ponerles un puntaje manualmente o que se calcule automaticamente en base al progreso de cada objetivo. Ver sección de Evaluacion de desempeño,,Checklist de módulo,Pendiente,No,Objetivos --> App,https://app.humand.co/goals,,,modulo:objetivos,,proyecto:optica-la-piramide,Objetivos,16,128
+tarea:cursos:508e5cb091ec9475,Encender la app de cursos,Encender la app de cursos,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:cursos,,proyecto:optica-la-piramide,Cursos,9,129
+tarea:cursos:97b5d596e814c1c1,"Para crear un curso, hay que situarse en el administrador, en el módulo de cursos y desde el botón ""Nuevo Curso"", podrás asignarle un nombre, descripción, duración, y categoria, ad","Para crear un curso, hay que situarse en el administrador, en el módulo de cursos y desde el botón ""Nuevo Curso"", podrás asignarle un nombre, descripción, duración, y categoria, ademas de subir una foto de portada.",,Checklist de módulo,Pendiente,No,Admin / Cursos,https://admin.humand.co/courses,Crear curso,https://help.humand.co/hc/es-419/articles/28333398327699--C%C3%B3mo-creo-un-nuevo-curso,modulo:cursos,,proyecto:optica-la-piramide,Cursos,10,130
+tarea:cursos:2c11d8c4698c2d10,"Una vez configurada la primera parte, podrás crear tantas secciones y lecciones como gustes. En cada lección: podrás cargar:                                                        ","Una vez configurada la primera parte, podrás crear tantas secciones y lecciones como gustes. En cada lección: podrás cargar:                                                                                                                                                                                                                       >Videos: Se puede cargar un video desde Mis archivos o desde Youtube.
+
+>Lectura: Se puede cargar un texto enriquecido manualmente o adjuntar un PDF para que los colaboradores lo lean.
+
+>Articulo: Se puede en la hoja en blanco combinar imágenes, textos, videos y cualquier contenido que sea útil para la capacitación.
+                                                                                                                                                                                                                                                                                                                                                                                                                                       >SCORM: Descubre una experiencia de aprendizaje superior con nuestro módulo de capacitaciones agregando tus lecciones en formato SCORM.
+
+>Cuestionario: Se puede asociar una evaluación final de la tarea, el cual te permite configurar:
+1. Cantidad de intentos: es la cantidad de veces que un colaborador puede hacer un cuestionario hasta aprobarlo. Si no hay nota de aprobación, solo podrá hacerlo una vez.
+2. Nota mínima de aprobación: Nota a partir de la cual aprobará el cuestionario. Si aprobó no puede reintentar el curso para sacarse una nota más alta. Se marca como finalizado el cuestionario.
+3. Tiempo limite: es el tiempo que tiene el colaborador para responder las preguntas. Si se agota este tiempo, se considera el intento con las preguntas que haya respondido.
+4. Mostrar respuestas correctas: Sirve para saber si una vez agotado los intentos o aprobado el cuestionario, se quiere que se muestre la retroalimentación de las preguntas al colaborador. en la hoja en blanco combinar imágenes, textos, videos y cualquier contenido que sea útil para la capacitación.",,Checklist de módulo,Pendiente,No,Admin / Cursos,https://admin.humand.co/courses,Crear curso,https://help.humand.co/hc/es-419/articles/28333398327699--C%C3%B3mo-creo-un-nuevo-curso,modulo:cursos,,proyecto:optica-la-piramide,Cursos,11,131
+tarea:cursos:5bb47decc2f102c5,"Una vez que finalices la configuración inicial de curso (recomendamos poner primero los articulos y lecturas, y después los cuestionarios), podrás terminar la configuración del cur","Una vez que finalices la configuración inicial de curso (recomendamos poner primero los articulos y lecturas, y después los cuestionarios), podrás terminar la configuración del curso:
+1) Si es obligatorio u opcional para la audiencia elegida.
+2) Definir la Secuencialidad
+3) Definir el Plazo límite de cursado
+4) Y activar la encuesta de satisfacción
+5) Podrás elegir la audiencia final del curso (aunque podrás modificarla cuando necesites)
+6) Podrás Notificar a la audiencia a través de notificaciones push para avisarles que tienen un nuevo curso asignado
+7) Podrás incluir un certificado y pedirle que firme para finalizar el curso",,Checklist de módulo,Pendiente,No,Admin / Cursos,https://admin.humand.co/courses,Crear curso,https://help.humand.co/hc/es-419/articles/28333398327699--C%C3%B3mo-creo-un-nuevo-curso,modulo:cursos,,proyecto:optica-la-piramide,Cursos,12,132
+tarea:cursos:39d76e95598a42d2,"Para editar un curso, simplemente desde el administrador, podrás hacer click en los 3 puntos y editarlo","Para editar un curso, simplemente desde el administrador, podrás hacer click en los 3 puntos y editarlo",,Checklist de módulo,Pendiente,No,Admin / Cursos,https://admin.humand.co/courses,Editar un curso,https://help.humand.co/hc/es-419/articles/28333468610579--C%C3%B3mo-edito-un-curso-creado-y-o-publicado,modulo:cursos,,proyecto:optica-la-piramide,Cursos,13,133
+tarea:cursos:131737ca22187913,Además podrás,"Además podrás
+1) Enviar recordatorios a los colaboradores
+2) Ver el reporte (podrás ver el avance/progreso de cada colaborador, verlo por evaluación y ver la encuesta de satisfacción)
+3) Desactivar el curso
+4) Duplicarlo
+5) Eliminarlo",,Checklist de módulo,Pendiente,No,Admin / Cursos,https://admin.humand.co/courses,,,modulo:cursos,,proyecto:optica-la-piramide,Cursos,14,134
+tarea:cursos:1113d44350013d33,Podes revisar más información en nuestro help center,Podes revisar más información en nuestro help center,,Checklist de módulo,Pendiente,No,FAQS,https://help.humand.co/hc/es-419/articles/28587712943379-FAQs-Cursos,FAQS,https://help.humand.co/hc/es-419/articles/28587712943379-FAQs-Cursos,modulo:cursos,,proyecto:optica-la-piramide,Cursos,15,135
+tarea:encuestas:78e0e36688c484a5,Encender la app de encuestas,Encender la app de encuestas,,Checklist de módulo,Pendiente,No,Apps,https://admin.humand.co/apps,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,9,136
+tarea:encuestas:52c92f2d8fdd15fe,Eliminar una Encuesta,"Eliminar una Encuesta
+1. Buscá la encuesta que querés eliminar en la lista.
+2. Hacer clic en los tres puntos de la encuesta y seleccionar ""Eliminar"".
+3. Confirmar la eliminación en la ventana emergente (esta acción es irreversible).",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,Eliminar encuestas,https://help.humand.co/hc/es-419/articles/30049125950995--C%C3%B3mo-elimino-individualmente-la-respuesta-a-una-encuesta,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,10,137
+tarea:encuestas:d70cbfd996be0762,Cómo crear una encuesta en la plataforma,"Cómo crear una encuesta en la plataforma
+1. Hacé clic en el botón ""+ Nueva encuesta"" en la esquina superior derecha.
+
+2. Configurar el contenido de la encuesta
+a. Título de la encuesta.
+b. Secciones: Podés dividir la encuesta en varias secciones si es necesario.
+c. Agregar preguntas: Escribí la pregunta y seleccioná el tipo de respuesta en el panel derecho.
+>Podés elegir entre opciones como selección única, selección múltiple, texto, fecha, calificación, etc.
+>Si necesitás que los colaboradores deban adjuntar documentos, hacé clic en ""Agregar adjuntos"".
+>Marcá la opción de ""Obligatoria"" si la pregunta debe ser respondida antes de avanzar.
+>Podés configurar cada pregunta para que, según la respuesta del usuario, lo dirija a una siguiente sección o finalice el formulario. Para esto, seleccioná en el desplegable la opción de redirección deseada.
+
+3. Ajustar configuración de la encuesta:
+a. Mensaje automático: Configurá un mensaje de confirmación para quienes completen la encuesta.
+b. Definir audiencia: Elegí entre ""Todos los usuarios"" o ""Segmentar"" para definir quiénes podrán responder.
+c. Respuestas anónimas: Activá esta opción si querés que las respuestas sean anónimas.
+
+4. Publicar la encuesta
+Una vez configurada la encuesta, hacé clic en ""Publicar"" para que esté disponible para los usuarios.
+
+Guardar una encuesta como borrador:
+Si no querés publicar la encuesta de inmediato, podés guardarla como borrador sin perder el progreso.
+1. En la parte superior izquierda, hacé clic en la flecha para atrás (←).
+2. La encuesta quedará en estado ""Desactivado"", lo que significa que no será visible para los usuarios.
+
+Importante:
+1. La encuesta no se publicará hasta que hagas clic en ""Publicar"".
+2. Podés volver en cualquier momento para seguir editándola sin perder los cambios.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,Crear una encuesta,https://help.humand.co/hc/es-419/articles/25864792405011--C%C3%B3mo-creo-una-encuesta,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,11,138
+tarea:encuestas:63577ac8858bb395,Cómo visualizar los resultados de una encuesta activa:,"Cómo visualizar los resultados de una encuesta activa:
+Si querés ver los resultados de una encuesta que ya está publicada, seguí estos pasos:
+
+1. Acceder a la encuesta
+En la sección ""Encuestas"", buscá la encuesta que querés revisar.
+Hacé clic directamente sobre su título o en el ícono de tres puntos (⋮) a la derecha y seleccioná ""Editar"" (ambas opciones llevan al mismo lugar).
+2. Ir a la sección de resultados
+Una vez dentro de la encuesta, hacé clic en la pestaña ""Resultados"".
+
+
+Después de ingresar a la pestaña ""Resultados"", hay dos formas de analizar la información:
+
+> Resumen de respuestas
+En esta vista general podés ver:
+1. Total de respuestas recibidas.
+2. Porcentaje de respuestas completadas y pendientes.
+3. Tiempo promedio de respuesta.
+4. Distribución de respuestas por cada pregunta, presentada en gráficos y porcentajes.
+
+> Respuestas individuales
+Si querés ver respuestas específicas de cada usuario, seguí estos pasos:
+1. En la pestaña ""Respuestas"", se muestra una tabla con todas las respuestas individuales.
+2. Cada fila representa la respuesta de un usuario con su email y las respuestas dadas en cada pregunta.
+3. Podés utilizar los filtros ""Desde"" y ""Hasta"" para ver respuestas en un rango de fechas determinado.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,Resultados,https://help.humand.co/hc/es-419/articles/25881150574867--C%C3%B3mo-descargo-el-reporte-de-una-encuesta,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,12,139
+tarea:encuestas:0abe55004e8a0b32,Desactivar una encuesta (pasar de Activo a Inactivo):,"Desactivar una encuesta (pasar de Activo a Inactivo):
+Esto sirve para ocultar la encuesta y evitar que los colaboradores la respondan, sin perder los datos existentes.
+
+1. Ingresá a la sección de Encuestas.
+2. Ubicá la encuesta en la lista.
+3. En la columna Estado, hacé clic en el botón que dice ""Activo"".
+4. Seleccioná la opción ""Desactivar"".
+Nota: Una encuesta Desactivada ya no será visible ni accesible para los colaboradores, pero todas las respuestas recopiladas hasta el momento se conservarán.
+Se puede reactivar en cualquier momento sin necesidad de volver a configurarla.
+
+Activar una encuesta (pasar de Inactivo a Activo):
+Si necesitás a habilitar la encuesta para que los colaboradores puedan responder, hacé lo siguiente:
+Pasos para activar una encuesta:
+1. Accedé a la lista de Encuestas.
+2. Ubicá la encuesta que está ""Desactivada"".
+3. En la columna Estado, hacé clic en el botón ""Inactivo"".
+4. Seleccioná la opción ""Activar"".
+Consejo: La encuesta volverá a estar disponible inmediatamente y los colaboradores podrán verla y responder.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,13,140
+tarea:encuestas:e5c82ba71fd9fa70,Cómo notificar a los usuarios que aún no respondieron la encuesta:,"Cómo notificar a los usuarios que aún no respondieron la encuesta:
+Si necesitás recordarles a los usuarios que aún no completaron la encuesta, podés enviarles una notificación directamente desde la plataforma.
+
+Pasos para enviar una notificación:
+1. Ingresá a la sección de Encuestas.
+2. Buscá la encuesta que querés notificar en la lista.
+3. Hacé clic en el ícono de tres puntos (⋮) ubicado en la columna de acciones.
+Seleccioná la opción ""Notificar a los usuarios"".
+4. Confirmar la notificación
+5. Si no querés enviarla en ese momento, podés seleccionar ""Cancelar"".
+
+Importante: Solo se notificará a los usuarios que todavía no completaron la encuesta.
+La notificación puede enviarse varias veces si es necesario.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,Notificar usuarios,https://help.humand.co/hc/es-419/articles/25880711902099--C%C3%B3mo-notifico-a-los-usuarios-que-a%C3%BAn-no-respondieron-una-encuesta,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,14,141
+tarea:encuestas:2b854590475e0d6b,Cómo editar una encuesta:,"Cómo editar una encuesta:
+1. Ingresá a la sección de Encuestas.
+2. Buscá la encuesta que querés modificar en la lista.
+3. Hacé clic en los tres puntos (⋮) en la columna de acciones.
+4. Seleccioná la opción ""Editar"".
+
+Modificar preguntas y respuestas
+1. Una vez dentro de la encuesta, asegurate de estar en la pestaña ""Contenido"".
+2. Hacé clic en la pregunta que querés modificar.
+3. Se abrirá la edición de la pregunta, donde podés:
+Cambiar el texto de la pregunta.
+Agregar o eliminar opciones de respuesta.
+Modificar el tipo de respuesta (texto, selección única, múltiple, etc.).
+4. Una vez realizados los cambios, hacé clic en ""Guardar"".
+5. Verás un mensaje de confirmación indicando que la pregunta fue actualizada con éxito.
+
+Modificar la configuración de la encuesta
+1. Para modificar la configuración general, accedé a la pestaña ""Ajustes"".
+2. Podés cambiar:
+El mensaje automático de respuesta.
+La audiencia (segmentada o todos los usuarios).
+Hacer la encuesta anónima.
+4. Luego de realizar los cambios, hacé clic en ""Guardar"".
+
+Importante: Los cambios en preguntas y respuestas se guardan automáticamente, pero es recomendable revisar la encuesta después de editarlas.
+Si modificás una encuesta activa, los cambios afectarán a quienes aún no hayan respondido.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,15,142
+tarea:encuestas:c9142205dab652d5,Renombrar una Encuesta,"Renombrar una Encuesta
+1. Hacer clic en los tres puntos de la encuesta y seleccionar ""Renombrar"".
+2. Escribir el nuevo nombre y guardar.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,16,143
+tarea:encuestas:b40b48625360ff1a,Duplicar una Encuesta,"Duplicar una Encuesta
+1. Hacer clic en los tres puntos de la encuesta y seleccionar ""Duplicar"".
+2. Se creará una copia exacta de la encuesta.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,17,144
+tarea:encuestas:81a02a59187ee8f3,Modificar la posición de las encuestas:,"Modificar la posición de las encuestas:
+Si deseas cambiar el orden en el que aparecen las encuestas para que sean visibles en la posición que prefieras, sigue estos pasos:
+
+1. Ubica la encuesta en la lista de encuestas disponibles.
+2. Busca la columna ""Posición"", donde verás un número asignado a cada encuesta.
+3. Usa las flechas 🔼🔽:
+Flecha hacia arriba (🔼): Mueve la encuesta a una posición más alta en la lista.
+Flecha hacia abajo (🔽): Mueve la encuesta a una posición más baja en la lista.
+4. La posición se actualiza automáticamente, sin necesidad de guardar cambios.",,Checklist de módulo,Pendiente,No,Encuestas,https://admin.humand.co/surveys,,,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,18,145
+tarea:encuestas:9d63a3ffbce5984b,Cómo Completar una Encuesta:,"Cómo Completar una Encuesta:
+1. Ingresa a https://app.humand.co/.
+2. En el menú lateral, haz clic en ""Encuestas"".
+3. Seleccionar la encuesta
+Vas a ver la lista de encuestas disponibles en la pestaña ""DISPONIBLES"".
+Hacé clic en la encuesta que querés responder.
+4. Saber si la encuesta es anónima o no
+Si tiene el emoji 🤫, significa que es anónima y tus respuestas no mostrarán tu identidad.
+Vas a ver un mensaje que dice:
+""Esta encuesta es anónima. Todas tus respuestas se enviarán sin tu identidad.""
+Si no tiene el emoji 🤫, NO es anónima y tu nombre quedará registrado.
+5. Completar la encuesta
+Respondé todas las preguntas con las opciones que aparecen.
+Puede haber preguntas de selección única, múltiple o respuestas abiertas.
+6. Enviar la encuesta
+Cuando termines, hacé clic en ""Finalizar"" para que tu respuesta quede registrada.
+6. Ver tus encuestas completadas
+Una vez enviada, la encuesta va a pasar a la pestaña ""COMPLETADOS"" dentro de la misma sección.
+Desde ahí podés ver todas las encuestas que ya respondiste.",https://app.humand.co/,Checklist de módulo,Pendiente,No,App - Encuestas,https://app.humand.co/surveys,Como completar una encuesta,https://help.humand.co/hc/es-419/articles/26736626237075--C%C3%B3mo-completo-una-encuesta,modulo:encuestas,,proyecto:optica-la-piramide,Encuestas,19,146
+tarea:usuarios-y-segmentaciones:410c9e3b7037e512,"Carga masiva de usuarios (obligatorio: nombre, apellido, usuario, contraseña // recomendado: email, fecha de nacimiento y de contratación)","Carga masiva de usuarios (obligatorio: nombre, apellido, usuario, contraseña // recomendado: email, fecha de nacimiento y de contratación)",,Checklist de módulo,Pendiente,No,Usuarios,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,9,147
+tarea:usuarios-y-segmentaciones:f6fc2686c740a4cb,Carga masiva de jefes (en columnas poner el nombre de usuario del subordinado y del jefe),Carga masiva de jefes (en columnas poner el nombre de usuario del subordinado y del jefe),,Checklist de módulo,Pendiente,No,Usuarios,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,10,148
+tarea:usuarios-y-segmentaciones:ec3b52391da93d01,"Ajustar perfiles (desde ajustes ver que queremos que aparezca y que no, agregar foto de portada)","Ajustar perfiles (desde ajustes ver que queremos que aparezca y que no, agregar foto de portada)",,Checklist de módulo,Pendiente,No,Ajustes,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,11,149
+tarea:usuarios-y-segmentaciones:a5747fc7166357e5,Carga masiva de campos de perfil (desde ajustes crear los campos requeridos y desactivar los que no queremos),Carga masiva de campos de perfil (desde ajustes crear los campos requeridos y desactivar los que no queremos),,Checklist de módulo,Pendiente,No,Ajustes,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,12,150
+tarea:usuarios-y-segmentaciones:ebec75ab7535b715,Carga masiva de datos de los campos de perfil (desde usuarios completaremos los campos creados para los perfiles),Carga masiva de datos de los campos de perfil (desde usuarios completaremos los campos creados para los perfiles),,Checklist de módulo,Hecho,Sí,Usuarios,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,13,151
+tarea:usuarios-y-segmentaciones:7ba8f6503d27e14d,Permisos de usuarios generales (desde ajustes otorgar los permisos que tendran todos los usuarios),Permisos de usuarios generales (desde ajustes otorgar los permisos que tendran todos los usuarios),,Checklist de módulo,Hecho,Sí,Ajustes,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,14,152
+tarea:usuarios-y-segmentaciones:c287569a049f4fb9,Permisos de usuarios administradores (desde usuarios conceder permisos backoffice a los usuarios correspondientes),Permisos de usuarios administradores (desde usuarios conceder permisos backoffice a los usuarios correspondientes),,Checklist de módulo,Hecho,Sí,Usuarios,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,15,153
+tarea:usuarios-y-segmentaciones:f429019a52731978,Crear tipos de segmentaciones (nombre de segmentación y visibilidad (si queremos que aparezca en el perfil de los usuarios)),Crear tipos de segmentaciones (nombre de segmentación y visibilidad (si queremos que aparezca en el perfil de los usuarios)),,Checklist de módulo,Hecho,Sí,Segmentaciones,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,16,154
+tarea:usuarios-y-segmentaciones:ca54d7e00a16b69d,Crear items para cada segmentación,Crear items para cada segmentación,,Checklist de módulo,Hecho,Sí,Segmentaciones,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,17,155
+tarea:usuarios-y-segmentaciones:9de7459fb910f036,Asignar a los usuarios al item en cada segmentación de forma masiva,Asignar a los usuarios al item en cada segmentación de forma masiva,,Checklist de módulo,Hecho,Sí,Segmentaciones,,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,18,156
+tarea:usuarios-y-segmentaciones:046dbc975794a2d0,Probar desde app que información se puede completar en el perfil y como se visualiza,Probar desde app que información se puede completar en el perfil y como se visualiza,,Checklist de módulo,Hecho,Sí,"Probar desde ""app.humand.co""",http://app.humand.co/,,,modulo:usuarios-y-segmentaciones,semana:semana-1,proyecto:optica-la-piramide,Usuarios y Segmentaciones,19,157

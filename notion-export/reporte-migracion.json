@@ -1,0 +1,17 @@
+{
+  "project": "ÓPTICA LA PIRAMIDE",
+  "counts": {
+    "projects": 1,
+    "weeks": 6,
+    "modules": 23,
+    "tasks": 157,
+    "completed_tasks": 14
+  },
+  "issues": [
+    "Chats figura en el plan, pero no tiene una hoja/checklist de origen.",
+    "Eventos contiene tres checkboxes sin descripción; se migran como tareas pendientes por definir.",
+    "Accesos Rapidos es una hoja duplicada antigua; se omitió en favor de Accesos Directos.",
+    "Los tutoriales del bloque de módulos en Plan_Implementacion parecen desplazados; se preservan como valores originales.",
+    "Objetivo y criterio de éxito están vacíos en la hoja Brief."
+  ]
+}
