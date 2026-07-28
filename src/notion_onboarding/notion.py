@@ -131,6 +131,19 @@ class NotionClient:
                 return results
             cursor = response.get("next_cursor")
 
+    def block_children_all(self, block_id: str) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
+        cursor = ""
+        while True:
+            query = "?page_size=100"
+            if cursor:
+                query += f"&start_cursor={cursor}"
+            response = self.request("GET", f"/blocks/{block_id}/children{query}")
+            results.extend(response.get("results", []))
+            if not response.get("has_more"):
+                return results
+            cursor = str(response.get("next_cursor", ""))
+
 
 @dataclass(slots=True)
 class ImportStats:
@@ -220,6 +233,98 @@ def _options(values: Iterable[str]) -> list[dict[str, str]]:
 
 def _database_schema(title_name: str, properties: dict[str, Any]) -> dict[str, Any]:
     return {title_name: {"title": {}}, **properties}
+
+
+def _notion_url(record_id: str) -> str:
+    return f"https://app.notion.com/p/{record_id.replace('-', '')}"
+
+
+def _rich_text_link(label: str, url: str, *, bold: bool = False) -> dict[str, Any]:
+    return {
+        "type": "text",
+        "text": {"content": label, "link": {"url": url}},
+        "annotations": {"bold": bold},
+    }
+
+
+def _text_block(
+    block_type: str,
+    text: str,
+    *,
+    color: str = "default",
+) -> dict[str, Any]:
+    return {
+        "object": "block",
+        "type": block_type,
+        block_type: {"rich_text": _rich_text(text), "color": color},
+    }
+
+
+def _callout(
+    emoji: str,
+    title: str,
+    detail: str,
+    *,
+    color: str = "blue_background",
+    url: str = "",
+) -> dict[str, Any]:
+    rich_text = [
+        {
+            "type": "text",
+            "text": {"content": f"{title}\n"},
+            "annotations": {"bold": True},
+        }
+    ]
+    if url:
+        rich_text.append(_rich_text_link(detail, url))
+    else:
+        rich_text.extend(_rich_text(detail))
+    return {
+        "object": "block",
+        "type": "callout",
+        "callout": {
+            "rich_text": rich_text,
+            "icon": {"type": "emoji", "emoji": emoji},
+            "color": color,
+        },
+    }
+
+
+def _columns(*children: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "object": "block",
+        "type": "column_list",
+        "column_list": {
+            "children": [
+                {
+                    "object": "block",
+                    "type": "column",
+                    "column": {"children": [child]},
+                }
+                for child in children
+            ]
+        },
+    }
+
+
+def _date_label(value: date | None) -> str:
+    if not value:
+        return "Por definir"
+    months = (
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun",
+        "jul",
+        "ago",
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+    )
+    return f"{value.day} {months[value.month - 1]} {value.year}"
 
 
 class NotionImporter:
@@ -314,6 +419,8 @@ class NotionImporter:
                 {"Completada"} if not self.sync_source_status else set()
             ),
         )
+        self.progress("Diseñando dashboard visual...")
+        self._ensure_visual_dashboard(dataset, databases)
         return stats
 
     def _ensure_dashboard(self, dataset: Dataset) -> str:
@@ -417,6 +524,576 @@ class NotionImporter:
             }
             self.state.save()
         return databases
+
+    def _ensure_visual_dashboard(
+        self,
+        dataset: Dataset,
+        databases: dict[str, dict[str, str]],
+    ) -> None:
+        dashboard_id = str(self.state.data["dashboard_page_id"])
+        visual = self.state.data.setdefault("visual", {})
+        if not isinstance(visual, dict):
+            raise TypeError("La sección visual del state-file debe ser un objeto.")
+
+        data_page_id = self._ensure_data_page(dashboard_id, visual)
+        self._move_source_databases(data_page_id, databases)
+        panel = self._ensure_panel_view(dashboard_id, databases, visual)
+        self._ensure_panel_widgets(panel, databases, visual)
+        self._refresh_dashboard_content(dataset, dashboard_id, data_page_id, panel)
+        self.state.save()
+
+    def _ensure_data_page(
+        self,
+        dashboard_id: str,
+        visual: dict[str, Any],
+    ) -> str:
+        page_id = str(visual.get("data_page_id", ""))
+        if page_id:
+            self.client.request("GET", f"/pages/{page_id}")
+            return page_id
+
+        response = self.client.request(
+            "POST",
+            "/pages",
+            {
+                "parent": {"type": "page_id", "page_id": dashboard_id},
+                "properties": {"title": _rich_text("Datos y configuración")},
+                "icon": {"type": "emoji", "emoji": "⚙️"},
+                "markdown": (
+                    "# Datos y configuración\n\n"
+                    "> Esta sección contiene la capa de datos del dashboard. "
+                    "Normalmente no hace falta editarla directamente.\n"
+                ),
+            },
+        )
+        page_id = response["id"]
+        visual["data_page_id"] = page_id
+        self.state.save()
+        return page_id
+
+    def _move_source_databases(
+        self,
+        data_page_id: str,
+        databases: dict[str, dict[str, str]],
+    ) -> None:
+        for name, value in databases.items():
+            title, emoji = self.DATABASE_TITLES[name]
+            self.client.request(
+                "PATCH",
+                f"/databases/{value['database_id']}",
+                {
+                    "parent": {"type": "page_id", "page_id": data_page_id},
+                    "title": _rich_text(title),
+                    "is_inline": False,
+                    "icon": {"type": "emoji", "emoji": emoji},
+                },
+            )
+
+    def _ensure_panel_view(
+        self,
+        dashboard_id: str,
+        databases: dict[str, dict[str, str]],
+        visual: dict[str, Any],
+    ) -> dict[str, str]:
+        database_id = str(visual.get("panel_database_id", ""))
+        view_id = str(visual.get("panel_view_id", ""))
+        if database_id and view_id:
+            view = self.client.request("GET", f"/views/{view_id}")
+            return {
+                "database_id": database_id,
+                "view_id": view_id,
+                "url": str(view.get("url", "")),
+            }
+
+        for block in self.client.block_children_all(dashboard_id):
+            if block.get("type") != "child_database":
+                continue
+            child = block.get("child_database", {})
+            if child.get("title") != "Panel de implementación":
+                continue
+            database_id = str(block["id"])
+            views = self.client.request(
+                "GET", f"/views?database_id={database_id}&page_size=100"
+            ).get("results", [])
+            for reference in views:
+                candidate = self.client.request("GET", f"/views/{reference['id']}")
+                if candidate.get("type") == "dashboard":
+                    view_id = str(candidate["id"])
+                    visual.update(
+                        {
+                            "panel_database_id": database_id,
+                            "panel_view_id": view_id,
+                        }
+                    )
+                    self.state.save()
+                    return {
+                        "database_id": database_id,
+                        "view_id": view_id,
+                        "url": str(candidate.get("url", "")),
+                    }
+
+        created = self.client.request(
+            "POST",
+            "/views",
+            {
+                "data_source_id": databases["tasks"]["data_source_id"],
+                "name": "Panel de implementación",
+                "type": "dashboard",
+                "create_database": {
+                    "parent": {"type": "page_id", "page_id": dashboard_id}
+                },
+            },
+        )
+        database_id = str(created["parent"]["database_id"])
+        view_id = str(created["id"])
+        visual.update({"panel_database_id": database_id, "panel_view_id": view_id})
+        self.state.save()
+        return {
+            "database_id": database_id,
+            "view_id": view_id,
+            "url": str(created.get("url", "")),
+        }
+
+    def _ensure_panel_widgets(
+        self,
+        panel: dict[str, str],
+        databases: dict[str, dict[str, str]],
+        visual: dict[str, Any],
+    ) -> None:
+        dashboard_view_id = panel["view_id"]
+        existing: dict[str, list[dict[str, Any]]] = {}
+        dashboard = self.client.request("GET", f"/views/{dashboard_view_id}")
+        rows = dashboard.get("configuration", {}).get("rows", [])
+        widget_view_ids = [
+            str(widget["view_id"])
+            for row in rows
+            for widget in row.get("widgets", [])
+            if isinstance(widget.get("view_id"), str)
+        ]
+        for widget_view_id in widget_view_ids:
+            candidate = self.client.request("GET", f"/views/{widget_view_id}")
+            if candidate.get("dashboard_view_id") != dashboard_view_id:
+                continue
+            existing.setdefault(str(candidate.get("name", "")), []).append(candidate)
+
+        task_schema = self.client.request(
+            "GET", f"/data_sources/{databases['tasks']['data_source_id']}"
+        )["properties"]
+        week_schema = self.client.request(
+            "GET", f"/data_sources/{databases['weeks']['data_source_id']}"
+        )["properties"]
+        module_schema = self.client.request(
+            "GET", f"/data_sources/{databases['modules']['data_source_id']}"
+        )["properties"]
+
+        specs: list[tuple[str, dict[str, Any]]] = [
+            (
+                "Avance general",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Avance general",
+                    "type": "chart",
+                    "view_id": dashboard_view_id,
+                    "configuration": {
+                        "type": "chart",
+                        "chart_type": "number",
+                        "value": {
+                            "aggregator": "percent_checked",
+                            "property_id": task_schema["Completada"]["id"],
+                        },
+                        "color_theme": "blue",
+                        "height": "small",
+                        "hide_title": False,
+                    },
+                    "placement": {"type": "new_row", "row_index": 0},
+                },
+            ),
+            (
+                "Completadas",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Completadas",
+                    "type": "chart",
+                    "view_id": dashboard_view_id,
+                    "configuration": {
+                        "type": "chart",
+                        "chart_type": "number",
+                        "value": {
+                            "aggregator": "checked",
+                            "property_id": task_schema["Completada"]["id"],
+                        },
+                        "color_theme": "green",
+                        "height": "small",
+                        "hide_title": False,
+                    },
+                    "placement": {"type": "existing_row", "row_index": 0},
+                },
+            ),
+            (
+                "Pendientes",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Pendientes",
+                    "type": "chart",
+                    "view_id": dashboard_view_id,
+                    "configuration": {
+                        "type": "chart",
+                        "chart_type": "number",
+                        "value": {
+                            "aggregator": "unchecked",
+                            "property_id": task_schema["Completada"]["id"],
+                        },
+                        "color_theme": "orange",
+                        "height": "small",
+                        "hide_title": False,
+                    },
+                    "placement": {"type": "existing_row", "row_index": 0},
+                },
+            ),
+            (
+                "Plan de trabajo",
+                {
+                    "data_source_id": databases["weeks"]["data_source_id"],
+                    "name": "Plan de trabajo",
+                    "type": "timeline",
+                    "view_id": dashboard_view_id,
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "timeline",
+                        "date_property_id": week_schema["Fechas"]["id"],
+                        "properties": [
+                            {
+                                "property_id": week_schema["Avance"]["id"],
+                                "visible": True,
+                            }
+                        ],
+                        "show_table": False,
+                        "preference": {"zoom_level": "week"},
+                        "color_by": True,
+                    },
+                    "placement": {"type": "new_row", "row_index": 1},
+                },
+            ),
+            (
+                "Módulos por estado",
+                {
+                    "data_source_id": databases["modules"]["data_source_id"],
+                    "name": "Módulos por estado",
+                    "type": "board",
+                    "view_id": dashboard_view_id,
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "board",
+                        "group_by": {
+                            "type": "formula",
+                            "property_id": module_schema["Estado"]["id"],
+                            "group_by": {
+                                "type": "text",
+                                "group_by": "exact",
+                                "sort": {"type": "manual"},
+                            },
+                            "hide_empty_groups": True,
+                        },
+                        "properties": [
+                            {
+                                "property_id": module_schema["Área"]["id"],
+                                "visible": True,
+                            },
+                            {
+                                "property_id": module_schema["Plan"]["id"],
+                                "visible": True,
+                            },
+                            {
+                                "property_id": module_schema["Avance"]["id"],
+                                "visible": True,
+                            },
+                        ],
+                        "card_layout": "compact",
+                    },
+                    "placement": {"type": "new_row", "row_index": 2},
+                },
+            ),
+            (
+                "Próximas tareas",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Próximas tareas",
+                    "type": "table",
+                    "view_id": dashboard_view_id,
+                    "filter": {
+                        "property": "Completada",
+                        "checkbox": {"equals": False},
+                    },
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "table",
+                        "properties": [
+                            {
+                                "property_id": task_schema["Módulo"]["id"],
+                                "visible": True,
+                                "width": 160,
+                            },
+                            {
+                                "property_id": task_schema["Semana"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                            {
+                                "property_id": task_schema["Completada"]["id"],
+                                "visible": True,
+                                "width": 90,
+                            },
+                            {
+                                "property_id": task_schema["Tutorial"]["id"],
+                                "visible": True,
+                                "width": 180,
+                            },
+                        ],
+                        "wrap_cells": True,
+                        "frozen_column_index": 1,
+                        "show_vertical_lines": False,
+                    },
+                    "placement": {"type": "new_row", "row_index": 3},
+                },
+            ),
+        ]
+
+        widgets = visual.setdefault("widgets", {})
+        if not isinstance(widgets, dict):
+            raise TypeError("La sección visual.widgets debe ser un objeto.")
+        for name, payload in specs:
+            candidates = existing.get(name, [])
+            if candidates:
+                preferred_id = str(widgets.get(name, ""))
+                selected = next(
+                    (
+                        candidate
+                        for candidate in candidates
+                        if candidate.get("id") == preferred_id
+                    ),
+                    candidates[0],
+                )
+                widgets[name] = str(selected["id"])
+                for duplicate in candidates:
+                    if duplicate["id"] != selected["id"]:
+                        self.client.request("DELETE", f"/views/{duplicate['id']}")
+                self.state.save()
+                continue
+            created = self.client.request("POST", "/views", payload)
+            widgets[name] = str(created["id"])
+            self.state.save()
+
+    def _refresh_dashboard_content(
+        self,
+        dataset: Dataset,
+        dashboard_id: str,
+        data_page_id: str,
+        panel: dict[str, str],
+    ) -> None:
+        tasks = self.client.query_all(
+            str(self.state.data["databases"]["tasks"]["data_source_id"])
+        )
+        completed = sum(
+            bool(page.get("properties", {}).get("Completada", {}).get("checkbox"))
+            for page in tasks
+        )
+        total = len(tasks)
+        pending = total - completed
+        progress = completed / total if total else 0
+
+        blocks = self._dashboard_blocks(
+            dataset,
+            completed=completed,
+            pending=pending,
+            progress=progress,
+            panel_url=panel["url"],
+            data_url=_notion_url(data_page_id),
+        )
+        current_children = self.client.block_children_all(dashboard_id)
+        current_by_id = {
+            str(block["id"]): block
+            for block in current_children
+            if isinstance(block.get("id"), str)
+        }
+        existing_ids = set(current_by_id)
+
+        managed = self.state.data.setdefault("visual", {}).get("intro_block_ids", [])
+        if isinstance(managed, list):
+            for block_id in managed:
+                block = current_by_id.get(str(block_id))
+                if block is None or block.get("type") in {
+                    "child_database",
+                    "child_page",
+                }:
+                    continue
+                self.client.request("PATCH", f"/blocks/{block_id}", {"in_trash": True})
+
+        self.client.request(
+            "PATCH",
+            f"/pages/{dashboard_id}",
+            {
+                "properties": {
+                    "title": _rich_text(
+                        f"Implementación Humand — {dataset.project.name}"
+                    )
+                },
+                "icon": {"type": "emoji", "emoji": "🚀"},
+                "cover": {
+                    "type": "external",
+                    "external": {
+                        "url": "https://www.notion.so/images/page-cover/gradients_8.png"
+                    },
+                },
+            },
+        )
+        response = self.client.request(
+            "PATCH",
+            f"/blocks/{dashboard_id}/children",
+            {"children": blocks, "position": {"type": "start"}},
+        )
+        created_ids = [
+            str(block["id"])
+            for block in response.get("results", [])
+            if str(block.get("id", "")) not in existing_ids
+            and block.get("type") not in {"child_database", "child_page"}
+        ]
+        if len(created_ids) != len(blocks):
+            refreshed_children = self.client.block_children_all(dashboard_id)
+            created_ids = [
+                str(block["id"])
+                for block in refreshed_children
+                if str(block.get("id", "")) not in existing_ids
+                and block.get("type") not in {"child_database", "child_page"}
+            ]
+        if len(created_ids) != len(blocks):
+            raise RuntimeError(
+                "Notion no devolvió exactamente los bloques visuales recién creados; "
+                "se conserva el estado anterior para evitar eliminar contenido ajeno."
+            )
+        self.state.data["visual"]["intro_block_ids"] = created_ids
+
+    @staticmethod
+    def _dashboard_blocks(
+        dataset: Dataset,
+        *,
+        completed: int,
+        pending: int,
+        progress: float,
+        panel_url: str,
+        data_url: str,
+    ) -> list[dict[str, Any]]:
+        project = dataset.project
+        progress_label = (
+            f"{progress * 100:.1f}% · {completed}/{completed + pending} tareas"
+        )
+        return [
+            _callout(
+                "🚀",
+                "IMPLEMENTACIÓN HUMAND",
+                project.name,
+                color="blue_background",
+            ),
+            _columns(
+                _callout(
+                    "🙌",
+                    "Inicio de implementación",
+                    _date_label(project.start_date),
+                    color="gray_background",
+                ),
+                _callout(
+                    "🎯",
+                    "Lanzamiento",
+                    _date_label(project.launch_date),
+                    color="purple_background",
+                ),
+                _callout(
+                    "📈",
+                    "Avance general",
+                    progress_label,
+                    color="green_background",
+                ),
+            ),
+            _columns(
+                _callout(
+                    "✅",
+                    "Completadas",
+                    str(completed),
+                    color="green_background",
+                ),
+                _callout(
+                    "⏳",
+                    "Pendientes",
+                    str(pending),
+                    color="orange_background",
+                ),
+                _callout(
+                    "🗓️",
+                    "Plan de trabajo",
+                    f"{len(dataset.weeks)} semanas",
+                    color="blue_background",
+                ),
+            ),
+            _text_block("heading_2", "Accesos rápidos", color="blue"),
+            _columns(
+                _callout(
+                    "📱",
+                    "Aplicación móvil",
+                    "Abrir Play Store",
+                    color="gray_background",
+                    url=project.app_url,
+                ),
+                _callout(
+                    "💻",
+                    "Comunidad web",
+                    "Abrir comunidad",
+                    color="gray_background",
+                    url=project.web_url,
+                ),
+                _callout(
+                    "🛠️",
+                    "Panel administrador",
+                    "Abrir administración",
+                    color="gray_background",
+                    url=project.admin_url,
+                ),
+            ),
+            _text_block("heading_2", "Panel de implementación", color="blue"),
+            _callout(
+                "📊",
+                "Vista ejecutiva",
+                "Abrir panel en pantalla completa",
+                color="blue_background",
+                url=panel_url,
+            ),
+            _text_block("heading_2", "Navegación", color="blue"),
+            _columns(
+                _callout(
+                    "📊",
+                    "Panel visual",
+                    "Timeline, módulos y próximas tareas",
+                    color="purple_background",
+                    url=panel_url,
+                ),
+                _callout(
+                    "⚙️",
+                    "Datos y configuración",
+                    "Bases relacionadas y campos técnicos",
+                    color="gray_background",
+                    url=data_url,
+                ),
+            ),
+            _text_block("heading_2", "Atención requerida", color="orange"),
+            _callout(
+                "💡",
+                "Antes de continuar",
+                (
+                    "Completar objetivo y criterio de éxito; definir el checklist "
+                    "de Chats; revisar las tres tareas sin descripción de Eventos."
+                ),
+                color="yellow_background",
+            ),
+            {"object": "block", "type": "divider", "divider": {}},
+        ]
 
     def _schemas(self, dataset: Dataset) -> dict[str, dict[str, Any]]:
         return {
