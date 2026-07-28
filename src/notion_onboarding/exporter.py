@@ -22,7 +22,12 @@ def _bool(value: bool) -> str:
 
 def _write_csv(path: Path, headers: list[str], rows: Iterable[dict[str, Any]]) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=headers, extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=headers,
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
 

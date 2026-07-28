@@ -33,7 +33,7 @@ def slugify(value: str) -> str:
 def _text(value: Any) -> str:
     if value is None:
         return ""
-    return str(value).strip()
+    return "\n".join(line.rstrip() for line in str(value).strip().splitlines())
 
 
 def _date(value: Any) -> date | None:
