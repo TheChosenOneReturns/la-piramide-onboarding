@@ -553,6 +553,11 @@ class NotionImporter:
             module,
             {
                 "Avance": self._rollup("Tareas", "Completada", "percent_checked"),
+            },
+        )
+        self._ensure_properties(
+            module,
+            {
                 "Estado": {
                     "formula": {
                         "expression": (
