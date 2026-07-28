@@ -127,6 +127,17 @@ def _print_plan(dataset: Dataset) -> None:
         print(f"  - {issue}")
 
 
+def _brand_image_path(workbook: str | Path) -> Path | None:
+    resources = Path(workbook).with_suffix("") / "resources"
+    preferred = resources / "image_374330095_0.jpg"
+    if preferred.is_file():
+        return preferred
+    return next(
+        (path for path in sorted(resources.glob("image_*")) if path.is_file()),
+        None,
+    )
+
+
 def _run_import(args: argparse.Namespace, dataset: Dataset) -> int:
     if not args.yes:
         _print_plan(dataset)
@@ -163,6 +174,7 @@ def _run_import(args: argparse.Namespace, dataset: Dataset) -> int:
         overwrite_content=args.overwrite_content,
         sync_source_status=args.sync_source_status,
         progress=lambda message: print(message, flush=True),
+        brand_image_path=_brand_image_path(args.workbook),
     )
     stats = importer.run(dataset)
     print("Importación completada.")

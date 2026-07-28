@@ -11,12 +11,19 @@ from pathlib import Path
 from typing import Any, ClassVar, TypeVar
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 from .models import Dataset, Module, Project, Task, Week
 
 API_BASE_URL = "https://api.notion.com/v1"
 API_VERSION = "2026-03-11"
 MAX_RICH_TEXT_LENGTH = 2_000
+IMPLEMENTATION_STATUS_OPTIONS = [
+    {"name": "Pendiente", "color": "gray"},
+    {"name": "En progreso", "color": "blue"},
+    {"name": "Hecho", "color": "green"},
+    {"name": "No aplica", "color": "default"},
+]
 T = TypeVar("T")
 
 
@@ -116,6 +123,79 @@ class NotionClient:
                 ) from error
         raise RuntimeError("Se agotaron los reintentos contra Notion")
 
+    def upload_file(
+        self,
+        path: str | Path,
+        *,
+        filename: str,
+        content_type: str,
+    ) -> dict[str, Any]:
+        """Sube un archivo pequeño mediante File Upload API de Notion."""
+        source = Path(path)
+        contents = source.read_bytes()
+        upload = self.request(
+            "POST",
+            "/file_uploads",
+            {
+                "mode": "single_part",
+                "filename": filename,
+                "content_type": content_type,
+            },
+        )
+        upload_id = str(upload["id"])
+        upload_url = str(
+            upload.get("upload_url") or f"{API_BASE_URL}/file_uploads/{upload_id}/send"
+        )
+        boundary = f"----kiro-notion-{uuid4().hex}"
+        disposition = (
+            f'Content-Disposition: form-data; name="file"; filename="{filename}"'
+        )
+        body = b"".join(
+            (
+                f"--{boundary}\r\n".encode(),
+                f"{disposition}\r\n".encode(),
+                f"Content-Type: {content_type}\r\n\r\n".encode(),
+                contents,
+                f"\r\n--{boundary}--\r\n".encode(),
+            )
+        )
+        request = Request(
+            upload_url,
+            data=body,
+            method="POST",
+            headers={
+                "Authorization": f"Bearer {self._token}",
+                "Notion-Version": self.api_version,
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "User-Agent": "la-piramide-notion-importer/0.1.0",
+            },
+        )
+        self._throttle()
+        try:
+            with urlopen(request, timeout=120) as response:
+                self._last_request = time.monotonic()
+                raw = response.read()
+                result = json.loads(raw) if raw else {}
+        except HTTPError as error:
+            self._last_request = time.monotonic()
+            raw = error.read().decode("utf-8", errors="replace")
+            try:
+                details = json.loads(raw)
+            except json.JSONDecodeError:
+                details = {"message": raw or error.reason}
+            raise NotionAPIError(
+                error.code,
+                str(details.get("message", error.reason)),
+                str(details.get("code", "")),
+            ) from error
+        except URLError as error:
+            raise RuntimeError(
+                "La conexión falló durante la subida de la imagen de Humand."
+            ) from error
+        if result.get("status") != "uploaded":
+            raise RuntimeError("Notion no confirmó la subida de la imagen de Humand.")
+        return result
+
     def query_all(self, data_source_id: str) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
         cursor: str | None = None
@@ -212,6 +292,30 @@ def _select_property(value: str) -> dict[str, Any]:
     return {"select": {"name": value} if value else None}
 
 
+def _implementation_status(
+    original_status: str,
+    *,
+    completed: bool = False,
+    applies: bool = True,
+) -> str:
+    if completed or original_status.strip().casefold() == "hecho":
+        return "Hecho"
+    if not applies or original_status.strip().casefold().startswith(
+        "no se implementará"
+    ):
+        return "No aplica"
+    if original_status.strip().casefold() in {"en proceso", "en progreso"}:
+        return "En progreso"
+    return "Pendiente"
+
+
+def _schedule_label(week_key: str | None, *, applies: bool = True) -> str:
+    if not applies or not week_key:
+        return "No aplica"
+    slug = week_key.removeprefix("semana:semana-")
+    return f"Semana {slug.replace('-', ' ').strip()}" if slug else "No aplica"
+
+
 def _relation_property(page_id: str | None) -> dict[str, Any]:
     return {"relation": [{"id": page_id}]} if page_id else {"relation": []}
 
@@ -220,6 +324,11 @@ def _plain_property(page: dict[str, Any], name: str) -> str:
     value = page.get("properties", {}).get(name, {})
     items = value.get("rich_text", []) or value.get("title", [])
     return "".join(item.get("plain_text", "") for item in items)
+
+
+def _select_name(page: dict[str, Any], name: str) -> str:
+    selected = page.get("properties", {}).get(name, {}).get("select") or {}
+    return str(selected.get("name", ""))
 
 
 def _options(values: Iterable[str]) -> list[dict[str, str]]:
@@ -307,6 +416,16 @@ def _columns(*children: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _image_block(file_upload_id: str, caption: str = "") -> dict[str, Any]:
+    image: dict[str, Any] = {
+        "type": "file_upload",
+        "file_upload": {"id": file_upload_id},
+    }
+    if caption:
+        image["caption"] = _rich_text(caption)
+    return {"object": "block", "type": "image", "image": image}
+
+
 def _date_label(value: date | None) -> str:
     if not value:
         return "Por definir"
@@ -346,6 +465,7 @@ class NotionImporter:
         overwrite_content: bool = False,
         sync_source_status: bool = False,
         progress: Callable[[str], None] | None = None,
+        brand_image_path: str | Path | None = None,
     ) -> None:
         self.client = client
         self.parent_page_id = parent_page_id
@@ -353,12 +473,15 @@ class NotionImporter:
         self.overwrite_content = overwrite_content
         self.sync_source_status = sync_source_status
         self.progress = progress or (lambda _message: None)
+        self.brand_image_path = Path(brand_image_path) if brand_image_path else None
 
     def run(self, dataset: Dataset) -> ImportStats:
         self.progress("Preparando dashboard y esquema...")
         dashboard_id = self._ensure_dashboard(dataset)
         databases = self._ensure_databases(dashboard_id, dataset)
         self._ensure_relations_and_rollups(databases)
+        self._ensure_workflow_properties(databases)
+        self._migrate_workflow_statuses(databases)
 
         stats = ImportStats(
             dashboard_page_id=dashboard_id,
@@ -400,6 +523,11 @@ class NotionImporter:
             ),
             self._module_markdown,
             stats,
+            preserve_on_update=(
+                {"Estado", "Semana", "Semana / aplica"}
+                if not self.sync_source_status
+                else {"Semana", "Semana / aplica"}
+            ),
         )
         self.progress(f"Importando tareas ({len(dataset.tasks)} registros)...")
         self._upsert(
@@ -416,7 +544,9 @@ class NotionImporter:
             self._task_markdown,
             stats,
             preserve_on_update=(
-                {"Completada"} if not self.sync_source_status else set()
+                {"Completada", "Estado", "Semana", "Semana / aplica"}
+                if not self.sync_source_status
+                else {"Semana", "Semana / aplica"}
             ),
         )
         self.progress("Diseñando dashboard visual...")
@@ -537,9 +667,22 @@ class NotionImporter:
 
         data_page_id = self._ensure_data_page(dashboard_id, visual)
         self._move_source_databases(data_page_id, databases)
-        panel = self._ensure_panel_view(dashboard_id, databases, visual)
-        self._ensure_panel_widgets(panel, databases, visual)
-        self._refresh_dashboard_content(dataset, dashboard_id, data_page_id, panel)
+        brand_file_upload_id = self._ensure_brand_upload(visual)
+        panel_page_id = self._ensure_panel_page(dashboard_id, visual)
+        self._refresh_panel_content(
+            dataset,
+            panel_page_id,
+            brand_file_upload_id,
+        )
+        self._ensure_panel_linked_views(panel_page_id, databases, visual)
+        self._archive_legacy_panel(visual)
+        self._refresh_dashboard_content(
+            dataset,
+            dashboard_id,
+            data_page_id,
+            panel_page_id,
+            brand_file_upload_id,
+        )
         self.state.save()
 
     def _ensure_data_page(
@@ -588,6 +731,449 @@ class NotionImporter:
                     "icon": {"type": "emoji", "emoji": emoji},
                 },
             )
+
+    def _ensure_brand_upload(self, visual: dict[str, Any]) -> str:
+        upload_id = str(visual.get("brand_file_upload_id", ""))
+        if upload_id:
+            try:
+                upload = self.client.request("GET", f"/file_uploads/{upload_id}")
+            except NotionAPIError as error:
+                if error.status != 404:
+                    raise
+            else:
+                if upload.get("status") == "uploaded":
+                    return upload_id
+
+        if self.brand_image_path is None or not self.brand_image_path.is_file():
+            raise RuntimeError(
+                "No se encontró la imagen de Humand asociada al workbook."
+            )
+        upload = self.client.upload_file(
+            self.brand_image_path,
+            filename="humand-banner.png",
+            content_type="image/png",
+        )
+        upload_id = str(upload["id"])
+        visual["brand_file_upload_id"] = upload_id
+        self.state.save()
+        return upload_id
+
+    def _ensure_panel_page(
+        self,
+        dashboard_id: str,
+        visual: dict[str, Any],
+    ) -> str:
+        page_id = str(visual.get("panel_page_id", ""))
+        if page_id:
+            self.client.request("GET", f"/pages/{page_id}")
+            return page_id
+
+        response = self.client.request(
+            "POST",
+            "/pages",
+            {
+                "parent": {"type": "page_id", "page_id": dashboard_id},
+                "properties": {"title": _rich_text("Panel visual")},
+                "icon": {"type": "emoji", "emoji": "📊"},
+            },
+        )
+        page_id = str(response["id"])
+        visual["panel_page_id"] = page_id
+        self.state.save()
+        return page_id
+
+    def _refresh_panel_content(
+        self,
+        dataset: Dataset,
+        panel_page_id: str,
+        brand_file_upload_id: str,
+    ) -> None:
+        tasks = self.client.query_all(
+            str(self.state.data["databases"]["tasks"]["data_source_id"])
+        )
+        statuses = [_select_name(page, "Estado") for page in tasks]
+        completed = sum(status == "Hecho" for status in statuses)
+        applicable = sum(status != "No aplica" for status in statuses)
+        pending = applicable - completed
+        progress = completed / applicable if applicable else 0
+        filled = round(progress * 12)
+        progress_bar = f"{'■' * filled}{'□' * (12 - filled)}  {progress * 100:.1f}%"
+        blocks = [
+            _image_block(brand_file_upload_id, "Humand"),
+            _callout(
+                "📊",
+                "PANEL DE IMPLEMENTACIÓN",
+                dataset.project.name,
+                color="blue_background",
+            ),
+            _columns(
+                _callout(
+                    "📈",
+                    "Avance general",
+                    progress_bar,
+                    color="blue_background",
+                ),
+                _callout(
+                    "✅",
+                    "Completadas",
+                    str(completed),
+                    color="green_background",
+                ),
+                _callout(
+                    "⏳",
+                    "Pendientes",
+                    str(pending),
+                    color="orange_background",
+                ),
+            ),
+            _columns(
+                _callout(
+                    "🙌",
+                    "Inicio",
+                    _date_label(dataset.project.start_date),
+                    color="gray_background",
+                ),
+                _callout(
+                    "🎯",
+                    "Lanzamiento",
+                    _date_label(dataset.project.launch_date),
+                    color="purple_background",
+                ),
+                _callout(
+                    "🗓️",
+                    "Plan",
+                    f"{len(dataset.weeks)} semanas",
+                    color="blue_background",
+                ),
+            ),
+            _text_block("heading_2", "Vistas de trabajo", color="blue"),
+            _callout(
+                "💡",
+                "Cómo usar este panel",
+                (
+                    "Consulta el cronograma y edita Estado o Semana / aplica en "
+                    "las tablas. El avance se recalcula automáticamente con las "
+                    "tareas en estado Hecho y excluye las marcadas No aplica."
+                ),
+                color="gray_background",
+            ),
+            {"object": "block", "type": "divider", "divider": {}},
+        ]
+        self._replace_managed_blocks(
+            panel_page_id,
+            "panel_intro_block_ids",
+            blocks,
+        )
+        self.client.request(
+            "PATCH",
+            f"/pages/{panel_page_id}",
+            {
+                "properties": {"title": _rich_text("Panel visual")},
+                "icon": {"type": "emoji", "emoji": "📊"},
+                "cover": {
+                    "type": "file_upload",
+                    "file_upload": {"id": brand_file_upload_id},
+                },
+            },
+        )
+
+    def _ensure_panel_linked_views(
+        self,
+        panel_page_id: str,
+        databases: dict[str, dict[str, str]],
+        visual: dict[str, Any],
+    ) -> None:
+        project_schema = self.client.request(
+            "GET", f"/data_sources/{databases['projects']['data_source_id']}"
+        )["properties"]
+        task_schema = self.client.request(
+            "GET", f"/data_sources/{databases['tasks']['data_source_id']}"
+        )["properties"]
+        week_schema = self.client.request(
+            "GET", f"/data_sources/{databases['weeks']['data_source_id']}"
+        )["properties"]
+        module_schema = self.client.request(
+            "GET", f"/data_sources/{databases['modules']['data_source_id']}"
+        )["properties"]
+        specs: list[tuple[str, str, dict[str, Any]]] = [
+            (
+                "Avance del proyecto",
+                "📈",
+                {
+                    "data_source_id": databases["projects"]["data_source_id"],
+                    "name": "Avance del proyecto",
+                    "type": "table",
+                    "configuration": {
+                        "type": "table",
+                        "properties": [
+                            {
+                                "property_id": project_schema["Avance automático"][
+                                    "id"
+                                ],
+                                "visible": True,
+                                "width": 150,
+                            },
+                            {
+                                "property_id": project_schema["Tareas completadas"][
+                                    "id"
+                                ],
+                                "visible": True,
+                                "width": 130,
+                            },
+                            {
+                                "property_id": project_schema["Tareas aplicables"][
+                                    "id"
+                                ],
+                                "visible": True,
+                                "width": 130,
+                            },
+                            {
+                                "property_id": project_schema["Fecha de lanzamiento"][
+                                    "id"
+                                ],
+                                "visible": True,
+                                "width": 150,
+                            },
+                        ],
+                        "wrap_cells": True,
+                        "frozen_column_index": 1,
+                        "show_vertical_lines": False,
+                    },
+                },
+            ),
+            (
+                "Plan de trabajo",
+                "🗓️",
+                {
+                    "data_source_id": databases["weeks"]["data_source_id"],
+                    "name": "Plan de trabajo",
+                    "type": "timeline",
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "timeline",
+                        "date_property_id": week_schema["Fechas"]["id"],
+                        "properties": [
+                            {
+                                "property_id": week_schema["Avance automático"]["id"],
+                                "visible": True,
+                            }
+                        ],
+                        "show_table": False,
+                        "preference": {"zoom_level": "week"},
+                        "color_by": True,
+                    },
+                },
+            ),
+            (
+                "Tareas del plan",
+                "🎯",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Tareas del plan",
+                    "type": "table",
+                    "filter": {
+                        "property": "Vista ejecutiva",
+                        "checkbox": {"equals": True},
+                    },
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "table",
+                        "properties": [
+                            {
+                                "property_id": task_schema["Tipo"]["id"],
+                                "visible": True,
+                                "width": 190,
+                            },
+                            {
+                                "property_id": task_schema["Estado"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                            {
+                                "property_id": task_schema["Semana / aplica"]["id"],
+                                "visible": True,
+                                "width": 130,
+                            },
+                            {
+                                "property_id": task_schema["Tutorial"]["id"],
+                                "visible": True,
+                                "width": 190,
+                            },
+                            {
+                                "property_id": task_schema["Tutorial URL"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                        ],
+                        "wrap_cells": True,
+                        "frozen_column_index": 1,
+                        "show_vertical_lines": False,
+                    },
+                },
+            ),
+            (
+                "Módulos de implementación",
+                "🧩",
+                {
+                    "data_source_id": databases["modules"]["data_source_id"],
+                    "name": "Módulos de implementación",
+                    "type": "table",
+                    "filter": {
+                        "property": "Vista ejecutiva",
+                        "checkbox": {"equals": True},
+                    },
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "table",
+                        "properties": [
+                            {
+                                "property_id": module_schema["Área"]["id"],
+                                "visible": True,
+                                "width": 170,
+                            },
+                            {
+                                "property_id": module_schema["Estado"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                            {
+                                "property_id": module_schema["Avance automático"]["id"],
+                                "visible": True,
+                                "width": 110,
+                            },
+                            {
+                                "property_id": module_schema["Semana / aplica"]["id"],
+                                "visible": True,
+                                "width": 130,
+                            },
+                            {
+                                "property_id": module_schema["Tutorial original"]["id"],
+                                "visible": True,
+                                "width": 190,
+                            },
+                            {
+                                "property_id": module_schema["Tutorial URL original"][
+                                    "id"
+                                ],
+                                "visible": True,
+                                "width": 120,
+                            },
+                        ],
+                        "wrap_cells": True,
+                        "frozen_column_index": 1,
+                        "show_vertical_lines": False,
+                    },
+                },
+            ),
+            (
+                "Checklist por módulo",
+                "✅",
+                {
+                    "data_source_id": databases["tasks"]["data_source_id"],
+                    "name": "Checklist por módulo",
+                    "type": "table",
+                    "filter": {
+                        "property": "Vista ejecutiva",
+                        "checkbox": {"equals": False},
+                    },
+                    "sorts": [{"property": "Orden", "direction": "ascending"}],
+                    "configuration": {
+                        "type": "table",
+                        "properties": [
+                            {
+                                "property_id": task_schema["Módulo"]["id"],
+                                "visible": True,
+                                "width": 180,
+                            },
+                            {
+                                "property_id": task_schema["Estado"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                            {
+                                "property_id": task_schema["Semana / aplica"]["id"],
+                                "visible": True,
+                                "width": 130,
+                            },
+                            {
+                                "property_id": task_schema["Tutorial"]["id"],
+                                "visible": True,
+                                "width": 180,
+                            },
+                            {
+                                "property_id": task_schema["Tutorial URL"]["id"],
+                                "visible": True,
+                                "width": 120,
+                            },
+                        ],
+                        "wrap_cells": True,
+                        "frozen_column_index": 1,
+                        "show_vertical_lines": False,
+                    },
+                },
+            ),
+        ]
+        linked_views = visual.setdefault("panel_linked_views", {})
+        if not isinstance(linked_views, dict):
+            raise TypeError("La sección visual.panel_linked_views debe ser un objeto.")
+        if visual.get("panel_views_version") != 2:
+            for reference in linked_views.values():
+                if not isinstance(reference, dict) or not reference.get("database_id"):
+                    continue
+                try:
+                    self.client.request(
+                        "PATCH",
+                        f"/blocks/{reference['database_id']}",
+                        {"in_trash": True},
+                    )
+                except NotionAPIError as error:
+                    if error.status != 404:
+                        raise
+            linked_views.clear()
+            self.state.save()
+
+        for name, emoji, spec in specs:
+            current = linked_views.get(name, {})
+            if isinstance(current, dict) and current.get("view_id"):
+                try:
+                    self.client.request("GET", f"/views/{current['view_id']}")
+                except NotionAPIError as error:
+                    if error.status != 404:
+                        raise
+                else:
+                    continue
+            payload = {
+                **spec,
+                "create_database": {
+                    "parent": {"type": "page_id", "page_id": panel_page_id}
+                },
+            }
+            created = self.client.request("POST", "/views", payload)
+            database_id = str(created["parent"]["database_id"])
+            self.client.request(
+                "PATCH",
+                f"/databases/{database_id}",
+                {
+                    "title": _rich_text(name),
+                    "icon": {"type": "emoji", "emoji": emoji},
+                    "is_inline": True,
+                },
+            )
+            linked_views[name] = {
+                "database_id": database_id,
+                "view_id": str(created["id"]),
+            }
+            self.state.save()
+        visual["panel_views_version"] = 2
+        self.state.save()
+
+    def _archive_legacy_panel(self, visual: dict[str, Any]) -> None:
+        database_id = str(visual.get("panel_database_id", ""))
+        if not database_id or visual.get("legacy_panel_archived"):
+            return
+        self.client.request("PATCH", f"/blocks/{database_id}", {"in_trash": True})
+        visual["legacy_panel_archived"] = True
+        self.state.save()
 
     def _ensure_panel_view(
         self,
@@ -883,41 +1469,21 @@ class NotionImporter:
             widgets[name] = str(created["id"])
             self.state.save()
 
-    def _refresh_dashboard_content(
+    def _replace_managed_blocks(
         self,
-        dataset: Dataset,
-        dashboard_id: str,
-        data_page_id: str,
-        panel: dict[str, str],
+        parent_id: str,
+        state_key: str,
+        blocks: list[dict[str, Any]],
     ) -> None:
-        tasks = self.client.query_all(
-            str(self.state.data["databases"]["tasks"]["data_source_id"])
-        )
-        completed = sum(
-            bool(page.get("properties", {}).get("Completada", {}).get("checkbox"))
-            for page in tasks
-        )
-        total = len(tasks)
-        pending = total - completed
-        progress = completed / total if total else 0
-
-        blocks = self._dashboard_blocks(
-            dataset,
-            completed=completed,
-            pending=pending,
-            progress=progress,
-            panel_url=panel["url"],
-            data_url=_notion_url(data_page_id),
-        )
-        current_children = self.client.block_children_all(dashboard_id)
+        visual = self.state.data.setdefault("visual", {})
+        current_children = self.client.block_children_all(parent_id)
         current_by_id = {
             str(block["id"]): block
             for block in current_children
             if isinstance(block.get("id"), str)
         }
         existing_ids = set(current_by_id)
-
-        managed = self.state.data.setdefault("visual", {}).get("intro_block_ids", [])
+        managed = visual.get(state_key, [])
         if isinstance(managed, list):
             for block_id in managed:
                 block = current_by_id.get(str(block_id))
@@ -928,27 +1494,9 @@ class NotionImporter:
                     continue
                 self.client.request("PATCH", f"/blocks/{block_id}", {"in_trash": True})
 
-        self.client.request(
-            "PATCH",
-            f"/pages/{dashboard_id}",
-            {
-                "properties": {
-                    "title": _rich_text(
-                        f"Implementación Humand — {dataset.project.name}"
-                    )
-                },
-                "icon": {"type": "emoji", "emoji": "🚀"},
-                "cover": {
-                    "type": "external",
-                    "external": {
-                        "url": "https://www.notion.so/images/page-cover/gradients_8.png"
-                    },
-                },
-            },
-        )
         response = self.client.request(
             "PATCH",
-            f"/blocks/{dashboard_id}/children",
+            f"/blocks/{parent_id}/children",
             {"children": blocks, "position": {"type": "start"}},
         )
         created_ids = [
@@ -958,7 +1506,7 @@ class NotionImporter:
             and block.get("type") not in {"child_database", "child_page"}
         ]
         if len(created_ids) != len(blocks):
-            refreshed_children = self.client.block_children_all(dashboard_id)
+            refreshed_children = self.client.block_children_all(parent_id)
             created_ids = [
                 str(block["id"])
                 for block in refreshed_children
@@ -970,7 +1518,52 @@ class NotionImporter:
                 "Notion no devolvió exactamente los bloques visuales recién creados; "
                 "se conserva el estado anterior para evitar eliminar contenido ajeno."
             )
-        self.state.data["visual"]["intro_block_ids"] = created_ids
+        visual[state_key] = created_ids
+        self.state.save()
+
+    def _refresh_dashboard_content(
+        self,
+        dataset: Dataset,
+        dashboard_id: str,
+        data_page_id: str,
+        panel_page_id: str,
+        brand_file_upload_id: str,
+    ) -> None:
+        tasks = self.client.query_all(
+            str(self.state.data["databases"]["tasks"]["data_source_id"])
+        )
+        statuses = [_select_name(page, "Estado") for page in tasks]
+        completed = sum(status == "Hecho" for status in statuses)
+        applicable = sum(status != "No aplica" for status in statuses)
+        pending = applicable - completed
+        progress = completed / applicable if applicable else 0
+
+        blocks = self._dashboard_blocks(
+            dataset,
+            completed=completed,
+            pending=pending,
+            progress=progress,
+            panel_url=_notion_url(panel_page_id),
+            data_url=_notion_url(data_page_id),
+            brand_file_upload_id=brand_file_upload_id,
+        )
+        self._replace_managed_blocks(dashboard_id, "intro_block_ids", blocks)
+        self.client.request(
+            "PATCH",
+            f"/pages/{dashboard_id}",
+            {
+                "properties": {
+                    "title": _rich_text(
+                        f"Implementación Humand — {dataset.project.name}"
+                    )
+                },
+                "icon": {"type": "emoji", "emoji": "🚀"},
+                "cover": {
+                    "type": "file_upload",
+                    "file_upload": {"id": brand_file_upload_id},
+                },
+            },
+        )
 
     @staticmethod
     def _dashboard_blocks(
@@ -981,12 +1574,14 @@ class NotionImporter:
         progress: float,
         panel_url: str,
         data_url: str,
+        brand_file_upload_id: str,
     ) -> list[dict[str, Any]]:
         project = dataset.project
         progress_label = (
             f"{progress * 100:.1f}% · {completed}/{completed + pending} tareas"
         )
         return [
+            _image_block(brand_file_upload_id, "Humand"),
             _callout(
                 "🚀",
                 "IMPLEMENTACIÓN HUMAND",
@@ -1070,7 +1665,7 @@ class NotionImporter:
                 _callout(
                     "📊",
                     "Panel visual",
-                    "Timeline, módulos y próximas tareas",
+                    "Plan, módulos, estados y checklist",
                     color="purple_background",
                     url=panel_url,
                 ),
@@ -1137,6 +1732,16 @@ class NotionImporter:
                             )
                         }
                     },
+                    "Estado": {"select": {"options": IMPLEMENTATION_STATUS_OPTIONS}},
+                    "Semana / aplica": {
+                        "select": {
+                            "options": [
+                                {"name": f"Semana {number}"} for number in range(1, 7)
+                            ]
+                            + [{"name": "No aplica"}]
+                        }
+                    },
+                    "Vista ejecutiva": {"checkbox": {}},
                     "Avance original": {"number": {"format": "percent"}},
                     "Se implementará": {"checkbox": {}},
                     "Visible en origen": {"checkbox": {}},
@@ -1164,11 +1769,16 @@ class NotionImporter:
                         }
                     },
                     "Completada": {"checkbox": {}},
-                    "Estado": {
-                        "formula": {
-                            "expression": 'if(prop("Completada"), "Hecho", "Pendiente")'
+                    "Estado": {"select": {"options": IMPLEMENTATION_STATUS_OPTIONS}},
+                    "Semana / aplica": {
+                        "select": {
+                            "options": [
+                                {"name": f"Semana {number}"} for number in range(1, 7)
+                            ]
+                            + [{"name": "No aplica"}]
                         }
                     },
+                    "Vista ejecutiva": {"checkbox": {}},
                     "Sección": {"rich_text": {}},
                     "Sección URL": {"url": {}},
                     "Detalle URL": {"url": {}},
@@ -1232,20 +1842,181 @@ class NotionImporter:
                 "Avance": self._rollup("Tareas", "Completada", "percent_checked"),
             },
         )
-        self._ensure_properties(
-            module,
-            {
-                "Estado": {
-                    "formula": {
-                        "expression": (
-                            'if(not prop("Se implementará"), "No se implementará aún", '
-                            'if(prop("Avance") >= 1, "Hecho", '
-                            'if(prop("Avance") > 0, "En proceso", "Pendiente")))'
-                        )
+
+    def _ensure_workflow_properties(self, databases: dict[str, dict[str, str]]) -> None:
+        project = databases["projects"]["data_source_id"]
+        week = databases["weeks"]["data_source_id"]
+        module = databases["modules"]["data_source_id"]
+        task = databases["tasks"]["data_source_id"]
+
+        task_changed = self._ensure_editable_status_property(
+            task, "Estado calculado anterior"
+        )
+        module_changed = self._ensure_editable_status_property(
+            module, "Estado calculado anterior"
+        )
+        self.state.data.setdefault("visual", {})["task_status_migration_needed"] = (
+            task_changed
+        )
+        self.state.data.setdefault("visual", {})["module_status_migration_needed"] = (
+            module_changed
+        )
+        self.state.save()
+
+        for data_source_id in (task, module):
+            self._ensure_properties(
+                data_source_id,
+                {
+                    "Finalizada": {
+                        "formula": {"expression": 'prop("Estado") == "Hecho"'}
+                    },
+                    "Aplica": {
+                        "formula": {"expression": 'prop("Estado") != "No aplica"'}
+                    },
+                },
+            )
+
+        for data_source_id in (project, week, module):
+            self._ensure_properties(
+                data_source_id,
+                {
+                    "Tareas completadas": self._rollup(
+                        "Tareas", "Finalizada", "checked"
+                    ),
+                    "Tareas aplicables": self._rollup("Tareas", "Aplica", "checked"),
+                },
+            )
+        for data_source_id in (project, week, module):
+            self._ensure_properties(
+                data_source_id,
+                {
+                    "Avance automático": {
+                        "formula": {
+                            "expression": (
+                                'if(prop("Tareas aplicables") == 0, 0, '
+                                'prop("Tareas completadas") / '
+                                'prop("Tareas aplicables"))'
+                            )
+                        }
                     }
                 },
+            )
+
+    def _ensure_editable_status_property(
+        self,
+        data_source_id: str,
+        legacy_name: str,
+    ) -> bool:
+        current = self.client.request("GET", f"/data_sources/{data_source_id}")
+        status = current.get("properties", {}).get("Estado")
+        if status and status.get("type") == "select":
+            return False
+        if status:
+            self.client.request(
+                "PATCH",
+                f"/data_sources/{data_source_id}",
+                {"properties": {status["id"]: {"name": legacy_name}}},
+            )
+        self.client.request(
+            "PATCH",
+            f"/data_sources/{data_source_id}",
+            {
+                "properties": {
+                    "Estado": {"select": {"options": IMPLEMENTATION_STATUS_OPTIONS}},
+                    "Semana / aplica": {
+                        "select": {
+                            "options": [
+                                {"name": f"Semana {number}"} for number in range(1, 7)
+                            ]
+                            + [{"name": "No aplica"}]
+                        }
+                    },
+                    "Vista ejecutiva": {"checkbox": {}},
+                }
             },
         )
+        return bool(status)
+
+    def _migrate_workflow_statuses(self, databases: dict[str, dict[str, str]]) -> None:
+        visual = self.state.data.setdefault("visual", {})
+        if visual.get("workflow_statuses_migrated"):
+            return
+
+        week_names: dict[str, str] = {}
+        for page in self.client.query_all(databases["weeks"]["data_source_id"]):
+            title = page.get("properties", {}).get("Semana", {}).get("title", [])
+            week_names[str(page["id"])] = "".join(
+                item.get("plain_text", "") for item in title
+            )
+
+        module_applies: dict[str, bool] = {}
+        for page in self.client.query_all(databases["modules"]["data_source_id"]):
+            properties = page.get("properties", {})
+            applies = bool(properties.get("Se implementará", {}).get("checkbox"))
+            module_applies[str(page["id"])] = applies
+            original = properties.get("Estado original", {}).get("select") or {}
+            plan = properties.get("Plan", {}).get("select") or {}
+            title = properties.get("Módulo", {}).get("title", [])
+            name = "".join(item.get("plain_text", "") for item in title)
+            self.client.request(
+                "PATCH",
+                f"/pages/{page['id']}",
+                {
+                    "properties": {
+                        "Estado": _select_property(
+                            _implementation_status(
+                                str(original.get("name", "")), applies=applies
+                            )
+                        ),
+                        "Semana / aplica": _select_property(
+                            str(plan.get("name", "")) if applies else "No aplica"
+                        ),
+                        "Vista ejecutiva": {
+                            "checkbox": name != "Usuarios y Segmentaciones"
+                        },
+                    }
+                },
+            )
+
+        for page in self.client.query_all(databases["tasks"]["data_source_id"]):
+            properties = page.get("properties", {})
+            module_relation = properties.get("Módulo", {}).get("relation", [])
+            module_id = str(module_relation[0]["id"]) if module_relation else ""
+            applies = module_applies.get(module_id, True)
+            completed = bool(properties.get("Completada", {}).get("checkbox"))
+            original = properties.get("Estado original", {}).get("select") or {}
+            week_relation = properties.get("Semana", {}).get("relation", [])
+            week_id = str(week_relation[0]["id"]) if week_relation else ""
+            source = properties.get("Hoja origen", {}).get("rich_text", [])
+            source_name = "".join(item.get("plain_text", "") for item in source)
+            self.client.request(
+                "PATCH",
+                f"/pages/{page['id']}",
+                {
+                    "properties": {
+                        "Estado": _select_property(
+                            _implementation_status(
+                                str(original.get("name", "")),
+                                completed=completed,
+                                applies=applies,
+                            )
+                        ),
+                        "Semana / aplica": _select_property(
+                            week_names.get(week_id, "No aplica")
+                            if applies
+                            else "No aplica"
+                        ),
+                        "Vista ejecutiva": {
+                            "checkbox": source_name == "Plan_Implementacion"
+                        },
+                    }
+                },
+            )
+
+        visual["workflow_statuses_migrated"] = True
+        visual.pop("task_status_migration_needed", None)
+        visual.pop("module_status_migration_needed", None)
+        self.state.save()
 
     @staticmethod
     def _dual_relation(data_source_id: str, reverse_name: str) -> dict[str, Any]:
@@ -1391,6 +2162,15 @@ class NotionImporter:
             "Área": _select_property(module.area),
             "Plan": _select_property(module.plan),
             "Estado original": _select_property(module.original_status),
+            "Estado": _select_property(
+                _implementation_status(
+                    module.original_status, applies=module.will_implement
+                )
+            ),
+            "Semana / aplica": _select_property(
+                module.plan if module.will_implement else "No aplica"
+            ),
+            "Vista ejecutiva": {"checkbox": module.name != "Usuarios y Segmentaciones"},
             "Avance original": {"number": module.original_progress},
             "Se implementará": {"checkbox": module.will_implement},
             "Visible en origen": {"checkbox": module.visible},
@@ -1416,6 +2196,17 @@ class NotionImporter:
             "Tipo": _select_property(task.task_type),
             "Estado original": _select_property(task.original_status),
             "Completada": {"checkbox": task.completed},
+            "Estado": _select_property(
+                _implementation_status(
+                    task.original_status,
+                    completed=task.completed,
+                    applies=task.week_key is not None,
+                )
+            ),
+            "Semana / aplica": _select_property(
+                _schedule_label(task.week_key, applies=task.week_key is not None)
+            ),
+            "Vista ejecutiva": {"checkbox": task.source_sheet == "Plan_Implementacion"},
             "Sección": _text_property(task.section),
             "Sección URL": _url_property(task.section_url),
             "Detalle URL": _url_property(task.detail_url),
